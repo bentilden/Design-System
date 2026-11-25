@@ -68,7 +68,7 @@ Cooking-list introduction refinement, 2026-10-20: the teaser renders native `ent
 
 Cooking-list photo-free treatment, 2026-11-22, runtime `d05d26c`. When `entry.mainImage` is empty on `/cooking`, the title, date, introduction, and **View recipe** link are left-aligned inside a centered column up to 42 rem wide. A recipe with a photo displays in two columns from `md`. The link uses a decorative 18 px Lucide open cookbook (`book-open-text`), 8 px after the underlined label. Source is `templates/category.twig`, `templates/_entry-content/recipe/teaser.twig`, and `templates/_components/entry-header.twig`.
 
-The recipe navigation stays within its article, below the global site header. `compact: true` reduces the shared control's label padding on small screens while retaining its borders, selected surface, typography, focus treatment and touch-target height. Other callers retain the component's default spacing.
+The recipe navigation stays within its article. Local owner-requested header refinement, 2026-11-24: the global header scrolls away and recipe navigation sticks at viewport top, replacing its former 80/96 px offsets. Source is runtime `5a6198f` (`_entry-content/recipe/page.twig` and `_components/scroll-separation.twig`); all 44 recipe section/viewport checks and the existing history, keyboard, print, no-JavaScript, image and legacy-route checks pass locally. `compact: true` reduces the shared control's label padding on small screens while retaining its borders, selected surface, typography, focus treatment and touch-target height. Other callers retain the component's default spacing.
 
 ## Spacing And Type
 

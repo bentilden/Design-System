@@ -76,7 +76,7 @@ The shared wrapper includes the existing segmented control. It accepts its `labe
 | --- | --- |
 | `shadowVisible` | Trusted Alpine boolean expression; defaults to `false`. Both layers use this state. |
 | `attributes` | Caller hooks, such as `x-ref="navigation"`. |
-| `placementClass` | Sticky offsets, stacking and outer spacing. Default is `sticky top-20 z-20 md:top-24`, beneath the site's normal header. |
+| `placementClass` | Sticky offsets, stacking and outer spacing. Local November 24 default is `sticky top-0 z-20`, with the global header scrolling away. |
 | `surfaceClass` | Opaque canvas utility matching the surrounding page; defaults to `bg-neutral-50`. |
 
 Use template-authored Alpine expressions and attributes, following the same trusted-template boundary as the segmented control.
@@ -131,7 +131,7 @@ The observer detects content crossing the navigation midpoint. Its lower boundar
 
 - Use for a sticky control with associated content moving beneath it. An ordinary in-flow control does not need elevation.
 - Match the cover to a uniform surrounding canvas. A gradient or mismatched fill can reveal a band.
-- Leave enough horizontal gutter for the fade and enough vertical clearance for focus outlines. Keep the full control visible below the site header.
+- Leave enough horizontal gutter for the fade and enough vertical clearance for focus outlines. Keep the full control visible at the viewport boundary after the global header scrolls away.
 - Preserve these values for this treatment. A new context that needs materially different geometry should be reviewed as a variant.
 - Keep full-screen viewers outside the covered content layers.
 
