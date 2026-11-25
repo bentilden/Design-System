@@ -15,6 +15,7 @@ source:
   - bentilden.com/config/project/fields/captionedImageAsset--a8b3744c-5b0e-4c7f-b363-6b2d539954ec.yaml
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
+  - bentilden.com/modules/recipes/RecipePhotoField.php
   - bentilden.com/templates/_components/entry-preview-image.twig
   - bentilden.com/templates/_matrix/featuredImage2.twig
   - bentilden.com/templates/_matrix/gallery2.twig
@@ -77,21 +78,21 @@ Templates and content should use Craft asset fields and `asset.getUrl()`. Do not
 
 ## Upload Paths
 
-Existing entry-owned media fields use folders named from the owning entry URI. The Captioned image field uses the dedicated static path below.
+For entry-owned media, use `Content Images/entries/<canonical-entry-id>/`. Craft uses the same folder for the entry, its drafts, and its nested blocks. An entry title or slug edit keeps the folder stable.
 
 | Field | Upload path |
 | --- | --- |
-| `previewImage` | `{uri}` |
-| `mainImage` | `{uri}` |
-| Featured image block `image` | `{owner.uri}` |
-| Gallery block `images` | `{owner.uri}` |
-| Legacy recipe step `image2` | `{owner.uri}` |
-| Captioned image `captionedImageAsset` | Editor/direct-field default: `rich-text/story/`; toolbar library modal: selected Content Images folder |
-| `avatar` | `avatars/` |
+| `previewImage` and recipe `mainImage` | Owning entry folder |
+| Featured Image `image` and gallery `images` | Owning entry folder |
+| Captioned image `captionedImageAsset` and Step images | Owning entry folder |
+| Paprika imports | Owning recipe folder |
+| `avatar` | `Site Images/avatars/` |
 
-Use `{owner.uri}` for the existing Matrix media fields and `{uri}` for fields owned directly by the post. CKEditor's editor uploader resolves the selected Assets field path before a nested owner exists, so Captioned image uses `rich-text/story/` rather than a deeper owner URI for that default. The toolbar library modal retains native browsing and uploads into its selected folder. Both paths select and upload only to Content Images.
+Use **Open images folder** beside Preview Image to open the entry’s library. CKEditor resolves images to the same owning entry folder. Existing placements retain their asset links. Legacy recipe folders remain available in the recipe picker while they contain images that are still in use or await review.
 
-When one image is related to multiple entries, duplicate the source into each owning entry folder. The current operational preference is clear ownership over de-duplicated shared folders.
+The homepage cover can refer to another entry’s existing image. Review shared images before splitting them across owners because Places can deduplicate by asset ID.
+
+Scoped review, 2026-11-25. Runtime `7b3ee47` adds `modules/content/EntryImageFolders.php` and passed native staging and production picker and upload-destination checks for recipes, Steps, Stories, galleries, and Featured Image entries.
 
 ## Image Metadata
 

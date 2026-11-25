@@ -56,7 +56,7 @@ Captioned image inserts one editorial image into [Story Text](matrix-blocks.md#e
 | Credit / details override | Optional plain text. Blank inherits asset details. |
 | Hide credit / details | Independently suppresses this placement's credit/details, including inherited text. Default off. |
 
-Editor cards derive their title and thumbnail from the asset. Editor uploads default to `rich-text/story/`; the native toolbar library modal uploads into its selected Content Images folder. The full Content Images library remains available. Native asset Alternative Text remains the accessibility source, with the existing asset-title/file-name fallback. Alt text never becomes a visible caption.
+Editor cards derive their title and thumbnail from the asset. The image picker and uploads use the owning entry’s Content Images folder. Native asset Alternative Text remains the accessibility source, with the existing asset-title/file-name fallback. Alt text never becomes a visible caption. [Entry image folders](../content-model/assets-media.md#upload-paths)
 
 Caption and credit are placement metadata: editing them does not alter the asset or another use of it. The two hide switches work independently in article, viewer, and RSS output. Hiding both text fields retains Date taken independently when available; `figcaption` is omitted only when caption, date and details are all absent. The image and native alt text remain. Shared asset edits still affect every use. There are no placement crop, alignment, arbitrary width, or location controls.
 
