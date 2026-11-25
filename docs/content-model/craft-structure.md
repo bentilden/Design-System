@@ -51,6 +51,8 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `gallery` | Image-led entry that can render dense gallery layouts. |
 | `featuredImage` | Single-image entry with text alongside media. |
 | `recipe` | Cooking entry with shared introduction and locally implemented Overview/Ingredients/Steps/Notes/Nutrition sections. |
+| `cheatSheet` | Reference-first post with ordered, titled reference sections and optional background, image, sources and review date (v1 accepted locally, November 25). |
+| `referenceSection` | Nested Cheat Sheet section with a native heading and the existing rich-text `text` field. |
 | `about` | Static about page content. |
 | `areaOfInterest` | Topic identity, label, URL, and optional Lucide icon. |
 | `siteSettings` | Shared site description, avatar, signatures, and footer wording. |
@@ -69,6 +71,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `featuredImage` | Featured Image | One featured-image block for featured-image entry type layouts. |
 | `ingredients` | Ingredient | Recipe ingredient rows. |
 | `steps` | Step | Recipe instruction rows with optional heading, ingredient references and inline Captioned images; legacy process image retained. |
+| `cheatSheetSections` | Reference section | Versioned, ordered reference groups; native rich text supports tables, lists and links. |
 | `homeSections` | Homepage section types | Ordered, independently enabled sections on the Homepage single. |
 | `homeFeatures` | Homepage feature | Ordered post placements inside Photography, Work, and Cooking sections. |
 
@@ -133,6 +136,25 @@ Scoped source review, 2026-09-28: the location fields/layouts, category label, a
 | `avatar` | 250 | 250 | crop |
 
 ## Authoring Standards
+
+Scoped v1 acceptance, 2026-11-25: local runtime work based on `5a4ad3f`
+adds Cheat Sheet within Posts through `modules/cheatsheets/Schema.php` and generated
+Project Config. Title, summary, subject, tags and preview image reuse existing
+fields. Optional `introduction` precedes `cheatSheetSections`; `story` and
+`featuredImage` provide background. `cheatSheetSources` and `cheatSheetReviewed`
+are optional, and the review date is explicitly authored. Reference sections
+use native titles and the existing table-capable `text` field. Twig reads native
+fields and preserves unsaved section content/order and disabled states. Food is
+the first use; subject selection remains unrestricted. Cheat Sheet dispatch also
+retains the reference format when assigned to Work. See runtime
+`docs/craft-authoring-standards.md` for authoring details. The owner accepted this as v1 locally;
+this is not a claim of deployment. The reference frame uses the recipe nutrition
+label’s Neutral 200 outline, Neutral 50 surface and Neutral 300 rules, with
+charcoal headings. The frame has 16 px rounded corners, a 6 px mobile / 9 px
+desktop border and 12 px mobile / 48 px desktop padding. At 768 px the
+section jump links change from a stack to a wrapping running line. Print hides
+these controls and removes the frame. V1 source: runtime `c638a5b`;
+frontend browser QA: `220b637`. These are local checkpoint commits, not a release.
 
 - Entry type defines shape.
 - Area of Interest defines broad subject identity.

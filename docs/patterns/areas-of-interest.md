@@ -53,7 +53,7 @@ Editor path: **Entries → Areas of Interest → topic → Identity → Identity
 ## Guidance
 
 - Use Areas of Interest for broad subject identity only.
-- Use entry type for content shape, such as story, gallery, featured image, or recipe.
+- Use entry type for content shape, such as story, gallery, featured image, recipe, or cheat sheet.
 - Use tags for specific cross-cutting subjects, places, tools, projects, or series.
 - Keep identity icons single-color; retain the visible topic label and keyboard focus treatment. Navigation uses compact line icons; post headers use the circle treatment.
 - Do not reintroduce `contentType` naming in new docs, templates, or Craft instructions unless documenting older migration history.
