@@ -87,6 +87,8 @@ Local date trial, 2026-11-22, committed in runtime `ef7ec48`: `_components/poste
 
 The entry’s `summary` field supplies preview/feed/SEO descriptions; omit it from the actual entry page body. Native Story/Introduction fields supply authored body text. Local Work renderers were corrected to follow this boundary; card/homepage/RSS/SEO uses remain. This rule concerns the field’s role, not identical words that an author may intentionally include in body content.
 
+RSS staging clarification, 2026-11-25: runtime `1a7650e` separates the short summary from a complete static HTML feed body. The body follows native authored fields/order, including dedicated photo/gallery media, recipe ingredients/method/notes and Cheat Sheet references when that type is available. Interactive tools receive ordinary destination links. A summary/title fallback applies only when there is no usable authored body; it is not prepended to otherwise complete content. Isolated verification and staging release `20261125161355` passed native/HTTP/content-preservation checks. Actual reader-client acceptance and production release remain pending.
+
 Title and date placement follows the entry template and its native settings.
 
 | Entry view | Title/date placement |

@@ -70,6 +70,8 @@ An ordinary image link opens the shared viewer with the resolved placement capti
 
 RSS uses the same wrapper-preserving process with feed typography, absolute image URLs, and escaped figure/caption HTML, without Alpine controls or editor-card titles. Both hide switches and blank-inheritance rules match article output.
 
+RSS staging review, 2026-11-25: runtime `1a7650e` preserves these placement rules while selecting existing full-proportion public display variants for feed images. Static full-content rendering now covers dedicated photos, complete gallery sequences, recipe methods and reference content as well as embedded Captioned images. Missing native Asset transform references preserve their stored public fallback URL. Isolated checks, offline RSS validation and static desktop/phone previews passed. Staging release `20261125161355` also passed native/HTTP/image/content-preservation checks; real feed-reader acceptance and production release remain pending.
+
 ## Discovery Contract
 
 One bounded helper follows enabled, referenced **Story Text → Captioned image** entries in content order. Listing previews, Homepage inheritance, social-image fallback, and content QA retain existing Preview Image, recipe Main Image, Featured Image, and Gallery precedence before this Story fallback. Missing, disabled, trashed, and unreferenced entries/images are omitted.
