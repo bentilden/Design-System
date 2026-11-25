@@ -110,6 +110,8 @@ The overlay's links scroll internally on short screens while its header remains 
 
 ## Page Boundary
 
+Production update, 2026-11-25: runtime `f06de0f` deploys the scrolling header and viewport-top section controls described here, following protected staging verification. It contains the scoped header change from `5a6198f`; the source and QA are published in frontend `88ec252`. This supersedes the local-only status of that refinement below, not unrelated historical review limits.
+
 Local owner-requested refinement, 2026-11-24: the global header scrolls with the document at every width, with or without JavaScript. Its shared wrapper is `relative`, before the growing main-content container, and adds no artificial content offset. The separate mobile dialog remains fixed to the viewport while open, retaining focus trapping, background isolation and scroll locking. Its Menu trigger is available when the visitor returns to the top. The old `scrolledFromTop` state and window-scroll listener remain removed.
 
 Source: runtime `5a6198f` (`_components/global-header.twig` and related templates/assets), with frontend navigation/Places behavior and QA in `9cb8d72`. Local Chromium navigation checks cover header scrolling at 320/390/767/768/1024/1440 px, menu behavior, active sections, Places switcher scrolling and native fallback navigation. Related Places and recipe controls now stick at the viewport top without reserving space for the global header. This is local review, not a deployment.

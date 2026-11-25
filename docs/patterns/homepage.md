@@ -52,6 +52,8 @@ Mobile follows the authored section order. Pairing never moves sections past int
 
 ## Typography And Interaction
 
+Production update, 2026-11-25: runtime `f06de0f` includes the Recently Added arrow placement from `2d96069`, superseding its local-only status below. The full-row native links and title-adjacent arrows passed protected staging component checks and live production checks at 320/390/768/1440 px. Staging's component was rendered from an unsaved native fixture because its authored homepage has no Recent section; production uses its actual homepage.
+
 Deployed follow-up, 2026-11-24, runtime `c3b955d` included in combined release `417ae70`: use the shared [preview title/summary sets](../foundations/typography.md#preview-title-and-summary-sets). Work leads and ordinary cards use Standard; compact Work rows and secondary Food links use Compact; equal Food cards use Standard; the lead feature/list Food item uses Featured. Photography with a description uses Compact, while title-only mosaic captions keep their existing small responsive role. Native field overrides, omission rules, layout selection and links remain unchanged.
 
 

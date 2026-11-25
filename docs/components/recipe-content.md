@@ -42,6 +42,8 @@ review_status: needs audit
 
 # Recipe Content
 
+Production update, 2026-11-25: runtime `f06de0f` deploys the Overview-first default (`5845bff`), positive step amounts with a blank master quantity (`4ddae5c`), canonical recipe image upload-folder resolution (`e925125`), and viewport-top recipe navigation with the scrolling header (`5a6198f`). These supersede the local-only status of those specific changes below. Native server checks passed after protected staging verification; upload checks exercise folder resolution without writing image files. Recipe content and unrelated reference-content work are not part of this release.
+
 ## Current Interface
 
 For the approved table-style definitions and guidance on reuse, see [Tables](tables.md). Editorial, Measurement and Reference roles preserve the different treatments in Overview, Ingredients and Steps; the Nutrition label remains its own component, and metadata is a separate facts inset. The owner approved these roles, shared rules and context-selection model on 2026-10-21.
