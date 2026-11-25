@@ -13,6 +13,7 @@ source:
   - bentilden.com/config/project/imageTransforms
   - bentilden.com/config/project/volumes
   - bentilden.com/docs/craft-authoring-standards.md
+  - bentilden.com/templates/_entry-content/cheatSheet/print.twig
 owner: Documentation owner
 created: 2026-06-06
 last_reviewed: 2026-06-06
@@ -195,3 +196,25 @@ Commit update, 2026-10-18: runtime `325a94f` contains the entrification implemen
 Uncommitted local Project Config and `modules/recipes/` above runtime `73e495d` add `stepHeading`, `stepIngredients`, `recipeIngredient` and `stepIngredientQuantity`. The existing optional `story` field is labeled Overview only in the Recipe layout. Step's existing contextual `text` (`text2` globally) gains native CKEditor Captioned image entries; `image` (`image2` globally) remains a legacy fallback. [Recipe Content](../components/recipe-content.md#step-anatomy-and-authoring) documents ownership constraints, quantities, authoring order and rendering. The existing Recipe requirements remain. This is a dev implementation; no production application is claimed.
 
 Quantity production update, 2026-10-20, runtime `f47d90c` (implementation `38782f8`): `quantity` and `stepIngredientQuantity` are native single-line Plain Text fields accepting integers, decimals, fractions and mixed numbers with shared server validation and exact arithmetic. Field/layout identities and optional step inheritance remain. See [Quantity Formatting](../components/recipe-content.md#quantity-formatting) for the accepted contract and limits. Production native field settings and no pending Project Config were verified after activation; existing content is unchanged.
+
+## Cheat Sheet Print Refinement
+
+Scoped local follow-up, 2026-11-25, above runtime `5845bff`: print now uses a
+separate composition matching `recipe/print.twig`’s Arial typography, 8.5 pt
+uppercase format label, 24 pt title and 13 pt section headings with fine dark
+rules. Reference text uses 10.5 pt type in two columns; notes use 9.5 pt. The
+layout keeps native tables/lists, introduction, sources and an explicitly
+authored review date. Text background follows when present. Navigation,
+posting date, screen frame and imagery are omitted. The ordinary screen
+presentation is unchanged.
+
+Both local drafts fit one Letter or A4 page at 100% with half-inch margins,
+with all eighteen timing rows and thirty-six produce groups retained. Longer
+references may flow to more pages at the same sizes; no forced shrinking or
+one-page cap is applied. The updated browser QA checks actual PDF pagination
+for the two examples and print without JavaScript. All four final proof pages
+were rendered and visually reviewed. The owner accepted this refinement locally
+on 2026-11-25; this is not a deployment or a physical-printer audit.
+
+Print checkpoint source: runtime `b15939a`; browser/pagination QA `ef1a59f`.
+These commits remain local.
