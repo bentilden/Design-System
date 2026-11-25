@@ -60,7 +60,9 @@ The [shared segmented control](navigation.md#reusable-segmented-control) selects
 | Notes | Only when authored | `notes`, headed Notes & tips in the panel. |
 | Nutrition | At least one authored value | Per-serving nutrition fields; authored zero values remain visible. |
 
-Ingredients is the default. Keep short introductions in the shared header; use Overview for optional background, context and technique. A listing renders a teaser linking to the unified recipe rather than embedding its section controls.
+Dev update, 2026-11-25. The main recipe URL opens Overview when authored and Ingredients otherwise. Explicit links to an available section select that section. The legacy `/recipe` and `/story` paths default to Ingredients and Overview, respectively. Source is committed in local runtime `5845bff`, `_entry-content/recipe/page.twig`.
+
+Keep short introductions in the shared header. Use Overview for optional background, context and technique. A listing renders a teaser that links to the unified recipe.
 
 Ingredient grouping shipped on 2026-11-20 in runtime `e34faba`. A heading spans the three measurement-table columns and labels the ingredients that follow it. Headings use semibold Neutral 600 at 16/28 px on phones and 18/32 px from `md`. Heading rows use the same Neutral 200 bottom divider, vertical padding, and line height as ingredient rows. The last ingredient in a group omits its bottom divider, leaving a clear start for the next heading. Ingredient rows retain their column alignment across groups. `templates/_entry-content/recipe/ingredients.twig` uses native table row groups and row-group headings.
 
