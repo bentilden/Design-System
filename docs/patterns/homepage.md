@@ -46,7 +46,7 @@ Recently Added selects 1–12 published posts, newest first, with optional area 
 | Photography fallback | Other counts, missing images, or longer copy use a natural grid that retains every feature. Rich copy gets one column below `sm`; short titles can use two. |
 | Work | The paired layout uses a large lead and compact image/text rows for later imaged projects. Artwork keeps its full proportions. |
 | Cooking | Choose a lead feature with resource links or equal cards. Missing images leave text content without placeholder media. |
-| Recently Added | Compact rows with optional dates at 14/20 px in Neutral 500. The archive browse link appears after the list below `md` and beside the heading from `md`. |
+| Recently Added | Compact full-row links with optional dates at 14/20 px in Neutral 500. The local refinement below places each arrow 8 px after its post title. The archive browse link appears after the list below `md` and beside the heading from `md`. |
 
 Mobile follows the authored section order. Pairing never moves sections past intervening content. Longer photo copy switches to natural height instead of truncating text to preserve the mosaic.
 
@@ -62,6 +62,8 @@ Scoped production update, 2026-10-20: Inter is now the deployed default. The sta
 Scoped evidence: runtime `cf236e0` updates `templates/_home/preview.twig` and `templates/_home/heading.twig`, with generated CSS; frontend `8776744` includes the updated homepage browser checks. The existing faces are declared in `bentilden.com-css/src/elements/type.css`. Local and production browser checks at 390/768/1024/1440 px verified the final typography without horizontal overflow, and production deployment matches the committed template and CSS files. The desktop header was visually reviewed, and all 98 production homepage browser checks passed, including navigation without JavaScript. This is a partial typography review; the page-wide review date remains unchanged.
 
 Keep links native, with visible keyboard focus. The first keyboard link skips to homepage content. Browse links have a 44 px minimum height. Underlines belong to text-only spans so arrows remain plain; decorative arrows are hidden from assistive technology. New-tab destinations announce that behavior. The page content and destinations remain available without JavaScript.
+
+Local Recently Added refinement, 2026-11-25, committed in runtime `2d96069`: each row's decorative arrow sits beside its post title with an 8 px gap. The native anchor keeps the entire row clickable, optional dates keep their alignment, and hover underlines remain on title text only. The mobile archive link retains its position after the list. Sixteen local Chromium scenes at 320/390/768/1440 px covered authored, short and wrapped titles plus a browser-only no-date variant; measured gaps were 8 px, rows retained full-width hit areas, and keyboard focus and text-only hover underlines passed with no page errors or icon overflow. Desktop and mobile screenshots were visually reviewed. The isolated committed stylesheet also passed a focused check of all sixteen authored rows across those widths. This refinement has not been pushed or deployed by this task; browser-only fixtures were not saved as content.
 
 ## Where To Edit
 
