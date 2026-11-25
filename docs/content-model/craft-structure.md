@@ -52,7 +52,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `gallery` | Image-led entry that can render dense gallery layouts. |
 | `featuredImage` | Single-image entry with text alongside media. |
 | `recipe` | Cooking entry with shared introduction and locally implemented Overview/Ingredients/Steps/Notes/Nutrition sections. |
-| `cheatSheet` | Reference-first post with ordered, titled reference sections and optional background, image, sources and review date (v1 accepted locally, November 25). |
+| `cheatSheet` | Reference-first post with ordered, titled reference sections and optional background, image, sources and review date (deployed November 25). |
 | `referenceSection` | Nested Cheat Sheet section with a native heading and the existing rich-text `text` field. |
 | `about` | Static about page content. |
 | `areaOfInterest` | Topic identity, label, URL, and optional Lucide icon. |
@@ -138,6 +138,8 @@ Scoped source review, 2026-09-28: the location fields/layouts, category label, a
 
 ## Authoring Standards
 
+Production follow-up, 2026-11-25: runtime `9eb44a1` deploys the accepted model and compact print to staging and production. Twelve existing monthly seasonal articles now use Cheat Sheet with native identities, original URLs/dates, metadata, photos and hidden-from-stream flags retained. The year-round overview remains Featured Image; Air-frying remains an unpublished local draft. Complete RSS supports ordered references without adding hidden monthly posts to the public feed. Both environments passed native configuration/content checks and all-twelve responsive/no-JavaScript/print checks. Earlier local-only statements below are historical checkpoints.
+
 Scoped v1 acceptance, 2026-11-25: local runtime work based on `5a4ad3f`
 adds Cheat Sheet within Posts through `modules/cheatsheets/Schema.php` and generated
 Project Config. Title, summary, subject, tags and preview image reuse existing
@@ -217,4 +219,4 @@ were rendered and visually reviewed. The owner accepted this refinement locally
 on 2026-11-25; this is not a deployment or a physical-printer audit.
 
 Print checkpoint source: runtime `b15939a`; browser/pagination QA `ef1a59f`.
-These commits remain local.
+These original commits were integrated into production release `9eb44a1`. Live-page QA is published through frontend `213bc8f`. January, October and November each fit one Letter/A4 page in staging and production at 100% with half-inch margins; all twelve retain their groups in print markup. This is Chromium PDF evidence, not a physical-printer or all-month pagination audit. Local Air-frying proofs remain separate and do not imply publication.

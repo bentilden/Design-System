@@ -89,6 +89,8 @@ The entry’s `summary` field supplies preview/feed/SEO descriptions; omit it fr
 
 RSS production clarification, 2026-11-25: runtime `1a7650e` separates the short summary from a complete static HTML feed body. The body follows native authored fields/order, including dedicated photo/gallery media, recipe ingredients/method/notes and Cheat Sheet references when that type is available. Interactive tools receive ordinary destination links. A summary/title fallback applies only when there is no usable authored body; it is not prepended to otherwise complete content. Isolated verification and staging release `20261125161355` passed native/HTTP/content-preservation checks. The owner reported successful reader testing and approved production release `20261125165452`, which passed native/public HTTP/image/identity/preservation checks. The 24-hour observation remains pending.
 
+Cheat Sheet release follow-up, 2026-11-25: runtime `9eb44a1` makes the [native reference model and compact print composition](../content-model/craft-structure.md#authoring-standards) available in production. Twelve seasonal monthly articles now use the format, preserving original dates, photos, source links and all source items. Guarded rendering verified full RSS reference content for all twelve; their existing hidden-from-stream flags mean the actual public feed remains byte-identical. Screen checks span 320/390/768/1440 px and no-JavaScript operation. This partial update does not refresh the whole-page review date or publish Air-frying.
+
 Title and date placement follows the entry template and its native settings.
 
 | Entry view | Title/date placement |
