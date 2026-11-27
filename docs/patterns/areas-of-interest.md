@@ -61,3 +61,21 @@ Editor path: **Entries → Areas of Interest → topic → Identity → Identity
 Entrification update, 2026-10-18: local uncommitted runtime changes above `9df63e7` replace the native Category element/group with Entry elements in the `areasOfInterest` Structure. Existing identifiers, slugs, URLs, fields, relations, and icon selections are retained. `areaOfInterest` is now an Entries field; `entry.areaOfInterest.one()` remains the template contract. The earlier category-based implementation evidence is historical. See [Craft Structure](../content-model/craft-structure.md#entrification).
 
 Commit update, 2026-10-18: runtime `325a94f` contains the entrification implementation described above. The earlier uncommitted wording records the verification point. Staging deployment is separately authorized; production promotion is not.
+
+## Work Portfolio Presentation
+
+Scoped local implementation, 2026-11-27, runtime `a5b148e` and frontend `44d5d14`: `/design` opens with a full-width artwork mosaic above its stationary introduction and curated project grid. This is local review behavior, not a production statement.
+
+The Work area's native `workProjects` relation controls the complete index and next-project order. `workMosaic` independently selects multiple image placements per project, each linking to an eligible indexed project. `workIntroduction` supplies the stationary introductory paragraph. The Work tab is limited to the `design` topic. Existing post routes and the topic identity/header remain.
+
+The mosaic has two interlocking rows, occasional full-height tiles and a single white 5 px gap at every seam, including the loop. Its artwork band is 495 px from 768 px and 335 px below that; controls and the global header are outside that height. Complete artwork is contained in per-placement solid fields; physical photographs may fill a field when the crop preserves the object. A deliberate detail needs a complete view elsewhere in the project.
+
+One Alpine controller moves the composition at about 18 px/second through native horizontal scrolling. Visible Pause/Play, previous/next actions, hover/focus pauses, persistent pause after manual input and reduced-motion static startup are provided. Vertical wheel/touch scrolling remains native. Loop copies are `aria-hidden` with non-tabbable links; the original tiles and stationary project grid supply accessible navigation. Without JavaScript, original links and horizontal overflow remain available and controls stay hidden.
+
+The native Posts `workProject` type uses `workBody`, an ordered Matrix of Text, Work artwork and Work comparison. Existing Work posts may opt into this body while retaining legacy Gallery/Featured Image/Story content. With a body selected, that body supplies the detail presentation; otherwise the legacy presentation continues. Recipe and Cheat Sheet layouts are not extended.
+
+Artwork blocks use `workImage`, `workFraming`, `workFieldColor`, `workArtworkScale`, `workCaption` and `workCredit`. Comparison blocks use ordered `workComparisonImages` and a caption for two to four complete views. These support varied print proportions and compact visual evolution without a page-wide renamed data model. Recognition is ordinary editable text, with explicit recipients, issue dates and contest years. Summary remains preview/SEO content. The same authored media appears in both Hide text modes; image inspection uses the shared viewer and full web derivative.
+
+Native query caches are retained for unsaved child/image changes; eager loading is used only when there is no cached result. Responsive WebP sources include dimensions, placement-specific sizes, first-image priority and lazy loading. Private originals/evidence remain outside public content.
+
+Sources: runtime `templates/_work/`, `modules/work/PresentationSchema.php`, `modules/work/Validation.php`, `templates/_components/responsive-image.twig` and `templates/_components/photo-viewer-item.twig`; frontend `src/work-mosaic.js`. Local checks use `scripts/work-qa.php`, `npm run qa:work-mosaic` and the runtime release QA script. Authenticated editor/Live Preview interaction and physical-device touch review are separate from the native/browser regressions.

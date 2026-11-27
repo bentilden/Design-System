@@ -59,6 +59,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `siteSettings` | Shared site description, avatar, signatures, and footer wording. |
 | `homepage` | Curated homepage statement, introduction, and ordered sections. |
 | `homePhotography`, `homeWork`, `homeCooking`, `homeRecent` | Nested homepage sections, at most one of each kind. |
+| `workProject` | Local Work case-study type, with ordered text, artwork and comparison blocks; see the [Work presentation contract](../patterns/areas-of-interest.md#work-portfolio-presentation). |
 | `homeFeature` | Selected post and overrides scoped to a homepage placement. |
 | `text`, `button`, `html`, `heading`, `callout` | Nested Matrix block entries. |
 | `ingredient`, `step`, `stepIngredient` | Native recipe rows, steps and linked per-step ingredient usages (local addition, October 20). |
