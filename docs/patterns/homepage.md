@@ -98,6 +98,8 @@ Keep links native, with visible keyboard focus. The first keyboard link skips to
 
 Local Recently Added refinement, 2026-11-25, committed in runtime `2d96069`: each row's decorative arrow sits beside its post title with an 8 px gap. The native anchor keeps the entire row clickable, optional dates keep their alignment, and hover underlines remain on title text only. The mobile archive link retains its position after the list. Sixteen local Chromium scenes at 320/390/768/1440 px covered authored, short and wrapped titles plus a browser-only no-date variant; measured gaps were 8 px, rows retained full-width hit areas, and keyboard focus and text-only hover underlines passed with no page errors or icon overflow. Desktop and mobile screenshots were visually reviewed. The isolated committed stylesheet also passed a focused check of all sixteen authored rows across those widths. This refinement has not been pushed or deployed by this task; browser-only fixtures were not saved as content.
 
+Deployed update, 2026-11-26, runtime `b61c3fd`: homepage browse and explore links use a **4 px** label-to-arrow gap. The full-width Explore cheat sheets link keeps its native hit area while the arrow sits beside its label. See [Directional arrows in links](../components/icons.md#directional-arrows-in-links).
+
 ## Where To Edit
 
 Presentation stays in readable Twig partials with literal inline Tailwind utilities. Keep actual Craft handles visible at their output, following the [field traceability rule](../contributing.md#craft-field-traceability). New website behavior follows the [Alpine.js implementation rule](../contributing.md#frontend-implementation-rule).
