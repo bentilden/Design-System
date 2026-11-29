@@ -109,3 +109,5 @@ Source checkpoint for the spacing follow-up: runtime `68a322b`, frontend QA `65a
 Local spacing refinement, 2026-11-29: `_logos/grid.twig` reuses the existing `gap-[5px]` utility. Browser inspection at 390/768/1440 confirmed matching main/featured/Work-mosaic gaps and no overflow; desktop hover remains centered 1.22×. Media, compiled CSS and viewer/hover source are unchanged. Image-delivery/fit verification was limited by development CDN DNS resolution in the automated browser. Viewer behavior is unchanged.
 
 Spacing source checkpoint: runtime `6aa29c7`; local, not deployed.
+
+The subsequent local [Logo/Layout viewer trial](../components/galleries.md#local-logo-and-layout-viewer-modes) adds inspection modes inside projects; logo-grid click destinations remain unchanged.

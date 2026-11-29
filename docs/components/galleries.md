@@ -180,3 +180,20 @@ Sources: `_components/{photo-viewer-item,responsive-image}.twig`, `_home/{work,p
 ## Spacing Follow-Up
 
 2026-11-23: Gallery sidebars now stay stacked below 1024 px; the layout owns the photo/caption-to-story gap at 32 px below 768 and 48 px when stacked above it. Shared page photo captions use 12 px attachment spacing. Deployed in runtime `87f773d` / frontend `cc3ef50`. See [spacing and rhythm rules](../foundations/layout.md#spacing-and-layout-rhythm).
+
+
+## Local Logo And Layout Viewer Modes
+
+Local trial, 2026-11-29; not deployed. Runtime `309b7ab` and frontend `9ed3ea2` extend the shared viewer with optional per-item `presentation: 'logo' | 'layout'`. Legacy or unknown values retain photography behavior. Presentation is placement context, not a file-extension or metadata inference. Work photograph framing remains photo mode; native associated logo-image/variant relations identify logo artwork, while other artwork placements start as layouts. Unclassified comparisons retain photo mode for this trial.
+
+| Mode | Stage and inspection |
+| --- | --- |
+| Photo | Existing dark stage, photo details, controls, gestures and preference persistence. |
+| Logo | Neutral stage, authored field, restrained fit (up to 960 px wide / 520 px tall), Fit and native-pixel inspection. |
+| Layout | Neutral stage, complete-page fit, width fit aligned to the top, native-pixel inspection and pan. |
+
+Logo/Layout controls adjust transient viewer state; files and asset metadata remain unchanged. Current margins and artboards are preserved. Design views show editorial captions/credits and project context, while photo facts stay hidden and restore on photo items. Design disclosure state does not change the persisted photo Details choice. Design transitions use 180 ms and respect reduced motion.
+
+Design artwork links can navigate project-body reading order, with presentation applied per item in mixed collections. Photo openers keep their previous gallery scope. Native logo variants link their existing full renditions as a family. Logo-grid clicks continue to navigate to projects or remain unlinked. Optional `data-viewer-mode` / `data-viewer-field` attributes supply the same shared item contract; native image URLs remain available without JavaScript or through modified clicks.
+
+Sources: `templates/_components/{photo-viewer,photo-viewer-item}.twig`, `_work/{project,artwork,comparison}.twig`, `_logos/{project-relations,variants}.twig` and `src/photo-viewer.js`. Full/scoped builds, fonts and local release checks passed; 23 existing photo regressions, 72 design checks and 163 preservation checks passed. Automated browser delivery used opt-in local copies/marked geometry fixtures because development CDN DNS was unavailable; this verifies UI behavior, not live delivery. Phone/desktop captures and emulated touch were reviewed; physical-device behavior is unverified. No media or native-content/schema changes and no publication.
