@@ -202,6 +202,8 @@ Uncommitted local Project Config and `modules/recipes/` above runtime `73e495d` 
 
 Quantity production update, 2026-10-20, runtime `f47d90c` (implementation `38782f8`): `quantity` and `stepIngredientQuantity` are native single-line Plain Text fields accepting integers, decimals, fractions and mixed numbers with shared server validation and exact arithmetic. Field/layout identities and optional step inheritance remain. See [Quantity Formatting](../components/recipe-content.md#quantity-formatting) for the accepted contract and limits. Production native field settings and no pending Project Config were verified after activation; existing content is unchanged.
 
+Single ingredient catalog, deployed 2026-11-29 in runtime `2b2a3a8`. Recipe ingredient and Step ingredient rows use the native `sharedIngredient` Entries field to select a name from the URL-less Ingredients section. Each row has its own quantity, unit, and `ingredientPreparation`. See [Recipe Content](../components/recipe-content.md#step-anatomy-and-authoring) for authoring and presentation.
+
 ## Cheat Sheet Print Refinement
 
 Scoped local follow-up, 2026-11-25, above runtime `5845bff`: print now uses a
