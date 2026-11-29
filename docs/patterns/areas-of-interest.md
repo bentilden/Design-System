@@ -82,3 +82,14 @@ Sources: runtime `templates/_work/`, `modules/work/PresentationSchema.php`, `mod
 
 
 Local addition, 2026-11-27 (runtime `fb8946b`, frontend QA `5eb5490`, identity-page follow-up): `workMotion` uses a native `workVideo` asset relation, optional `workImage` poster and `workCaption`/`workCredit`. It renders an HTML video with visible native controls, inline mobile playback, `preload="none"` and no autoplay. Playback remains available in Hide text mode while captions hide. RSS renders a poster/link to the project rather than relying on embedded video support. Two-image comparisons use two desktop columns and cap artwork height while keeping full proportions; larger comparisons retain four columns. Native regressions cover unsaved nested video relations after an earlier render, and browser checks decode/play the supplied 6.006-second clip. Sources: `templates/_work/motion.twig`, `templates/_work/feed.twig`, `templates/_work/comparison.twig` and `migrations/m261127_210000_work_motion.php`. This remains local-only.
+
+
+### Local Logos Collection
+
+Local implementation, 2026-11-29; not deployed. `/logos` presents a grid backed by an independent, ordered native Logos section. Each mark has an individual `/logos/{slug}` entry with complete artwork, a short description, optional credit and related Work/identity links. The existing collection Post and its legacy content remain preserved. Logos entries are separate from the Posts stream and curated Work cases.
+
+The collection uses four desktop/two phone columns. A six-mark band near the Work introduction uses six desktop/three phone columns and links to the collection. Native `logoFeatured` selects that band; Structure order controls both presentations. `logoImage`, `logoNotes` and `logoCredit` supply individual entry content. `logoRelatedProjects` creates bidirectional identity/case navigation through an inverse query, and `logoRelatedLogos` supplies curated connections.
+
+Real links work without JavaScript. Alpine adds the accepted centered 1.22× tile enlargement on mouse hover or keyboard focus, a 250 ms transition and a subtle shadow. Escape dismisses the preview; reduced motion removes transitions. There is no rotation, ripple, translation or independent inner-image zoom. Touch opens the entry on its first tap. Complete source artwork uses contain-fit rendering.
+
+Source: runtime `a17473c` (`_logos/`, `_work/index.twig`, `_work/project.twig`, `_entry/default.twig` and `modules/work/LogoSchema.php`); frontend `902feac` (`src/logo-grid.js`). Local verification passed 51 native schema checks, six rolled-back draft/validation checks and 218 focused browser checks, plus the shared build/font/browser and release checks. Main collection, detail and Work-band layouts were inspected at phone and desktop sizes. This supersedes the earlier isolated-prototype-only presentation for the main collection; production remains unchanged.
