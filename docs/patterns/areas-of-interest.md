@@ -88,7 +88,7 @@ Local addition, 2026-11-27 (runtime `fb8946b`, frontend QA `5eb5490`, identity-p
 
 Local revision, 2026-11-29; not deployed. `/logos` presents a grid backed by an independent, ordered native Logos Structure. Logo records have no individual public URLs. A mark with an eligible `logoRelatedProjects` relation links directly to the first available Work project; a mark without one remains unlinked. Substantial process, applications and narrative belong in a Work project. Reuse an existing case when it already tells that story; a few artwork variants alone do not require a new project.
 
-The collection uses four desktop/two phone columns. A featured band near the Work introduction uses six desktop/three phone columns and links to the collection. Native `logoFeatured` selects that band; Structure order controls both presentations. The existing collection Post and legacy content remain preserved. Logo records stay separate from Posts and curated Work cases.
+The collection uses four desktop/two phone columns. Main and featured logo grids use a fixed 5 px gap at all breakpoints, matching the Work mosaic. A featured band near the Work introduction uses six desktop/three phone columns and links to the collection. Native `logoFeatured` selects that band; Structure order controls both presentations. The existing collection Post and legacy content remain preserved. Logo records stay separate from Posts and curated Work cases.
 
 `logoImage` stores complete artwork. Optional `previewImage`, labeled **Grid presentation**, provides a statically balanced rendition without cropping the mark. `workFieldColor`, labeled **Presentation background**, defaults to white and colors the complete tile and raised panel; SchoolScout uses yellow. Keep sizing adjustments static rather than changing the shared animation. Optional `logoReducedSpacing` (**Reduced grid spacing**, default false) reduces tile insets for unusually wide marks that already fill their prepared canvas; it preserves complete artwork and the shared transform/transition. `logoNotes`, `logoCredit` and `logoUnlaunched` retain editorial context without appearing in the collection.
 
@@ -104,3 +104,8 @@ Local verification: 75 native schema checks, 192 content-preservation checks and
 Further local verification, 2026-11-29: native per-mark spacing and updated artwork passed 163 content-preservation checks, 78 schema checks, 210 core browser checks and 20 focused geometry/placement checks. The spacing override increased the selected wide mark by 16% on desktop and 19.2% on phone while retaining contain-fit rendering and the shared hover. Full/isolated builds, font and local release checks passed. Sources: `logoReducedSpacing` in `modules/work/LogoSchema.php`, native Logo configuration and `_logos/grid.twig`, plus `scripts/qa-logos-browser.mjs`. This is local work and does not establish production behavior.
 
 Source checkpoint for the spacing follow-up: runtime `68a322b`, frontend QA `65a9bc6`; local, not deployed.
+
+
+Local spacing refinement, 2026-11-29: `_logos/grid.twig` reuses the existing `gap-[5px]` utility. Browser inspection at 390/768/1440 confirmed matching main/featured/Work-mosaic gaps and no overflow; desktop hover remains centered 1.22×. Media, compiled CSS and viewer/hover source are unchanged. Image-delivery/fit verification was limited by development CDN DNS resolution in the automated browser. Viewer behavior is unchanged.
+
+Spacing source checkpoint: runtime `6aa29c7`; local, not deployed.
