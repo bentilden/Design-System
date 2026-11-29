@@ -86,7 +86,7 @@ Local addition, 2026-11-27 (runtime `fb8946b`, frontend QA `5eb5490`, identity-p
 
 ### Local Logos Collection
 
-Local revision, 2026-11-29; not deployed. `/logos` presents a grid backed by an independent, ordered native Logos Structure. Logo records have no individual public URLs. A mark with an eligible `logoRelatedProjects` relation links directly to the first available Work project; a mark without one remains unlinked. Substantial process, applications and narrative belong in a Work project. Reuse an existing case when it already tells that story; a few artwork variants alone do not require a new project.
+Local revision, 2026-11-29; not deployed. `/logos` presents a grid backed by an independent, ordered native Logos Structure. Logo records have no individual public URLs. Every mark opens the shared viewer in Logo mode. An eligible `logoRelatedProjects` relation supplies a “View project” link inside the viewer; a mark without a story has no project link. Substantial process, applications and narrative belong in a Work project. Reuse an existing case when it already tells that story; a few artwork variants alone do not require a new project.
 
 The collection uses four desktop/two phone columns. Main and featured logo grids use a fixed 5 px gap at all breakpoints, matching the Work mosaic. A featured band near the Work introduction uses six desktop/three phone columns and links to the collection. Native `logoFeatured` selects that band; Structure order controls both presentations. The existing collection Post and legacy content remain preserved. Logo records stay separate from Posts and curated Work cases.
 
@@ -98,7 +98,7 @@ Ordered `logoVariants` images appear together on associated project pages with n
 
 Sources: local runtime `88f761f` / `0e3ea21`, frontend QA `b970827` / `08d9c04`; runtime `modules/work/LogoSchema.php`, `scripts/logos-qa.php`, `templates/_logos/`, `_work/index.twig` and `_work/project.twig`; frontend `src/logo-grid.js` and `scripts/qa-logos-browser.mjs`. The current local revision supersedes the standalone-logo-page implementation in runtime `a17473c`. Artwork preparation continues the sizing/background work in `8cad9e0` and `fedb0ff`; animation source remains unchanged from frontend `902feac`.
 
-Local verification: 75 native schema checks, 192 content-preservation checks and 201 focused browser checks passed; the final hover-label removal passed 14 additional phone/desktop checks. Browser coverage includes phone/tablet/desktop grids, direct project navigation, unlinked marks, grouped project variants, no-JavaScript navigation, keyboard behavior, reduced motion and removed detail routes. Frontend build/font and local release checks passed. Authenticated editor interaction and physical-device testing are not claimed. Production remains unchanged.
+Local verification: 75 native schema checks, 192 content-preservation checks and 201 focused browser checks passed; the final hover-label removal passed 14 additional phone/desktop checks. Browser coverage includes phone/tablet/desktop grids, the then-current direct project navigation and unlinked marks, grouped project variants, no-JavaScript navigation, keyboard behavior, reduced motion and removed detail routes. Frontend build/font and local release checks passed. Authenticated editor interaction and physical-device testing are not claimed. Production remains unchanged.
 
 
 Further local verification, 2026-11-29: native per-mark spacing and updated artwork passed 163 content-preservation checks, 78 schema checks, 210 core browser checks and 20 focused geometry/placement checks. The spacing override increased the selected wide mark by 16% on desktop and 19.2% on phone while retaining contain-fit rendering and the shared hover. Full/isolated builds, font and local release checks passed. Sources: `logoReducedSpacing` in `modules/work/LogoSchema.php`, native Logo configuration and `_logos/grid.twig`, plus `scripts/qa-logos-browser.mjs`. This is local work and does not establish production behavior.
@@ -111,3 +111,6 @@ Local spacing refinement, 2026-11-29: `_logos/grid.twig` reuses the existing `ga
 Spacing source checkpoint: runtime `6aa29c7`; local, not deployed.
 
 The subsequent local [Logo/Layout viewer trial](../components/galleries.md#local-logo-and-layout-viewer-modes) adds inspection modes inside projects; logo-grid click destinations remain unchanged.
+
+
+Viewer follow-up, local 2026-11-29: grid destinations now open artwork first, with optional per-item story links, as documented in [gallery modes](../components/galleries.md#local-logo-and-layout-viewer-modes). Grid preview relations were refreshed to remove surplus canvas; complete viewer artwork and hover motion remain. This supersedes the earlier navigation verification above.
