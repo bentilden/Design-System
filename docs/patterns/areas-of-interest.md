@@ -41,6 +41,8 @@ Closing a pointer-opened viewer restores focus without creating a keyboard/hover
 
 Production navigation refinement, 2026-12-01, runtime `6e6f892` / frontend `f101cae`: Next/Previous travel 25% farther (approximately 594px at desktop widths or 390px on a 390px phone), retaining browser easing and immediate reduced-motion steps. The buttons preserve explicit playback state: automatic motion continues after the eased step when playing, while an intentionally paused mosaic remains paused. Native movement completes before automatic scroll writes resume; interrupted steps cannot leave playback held indefinitely. This supersedes the earlier rule that manual buttons select Pause. Row offsets, viewer return, drag/wheel pause, source content and media remain unchanged. Sources: `src/work-mosaic.js`, `scripts/qa-work-mosaic-hover-browser.mjs`. All 94 production motion cases and 39 shared release cases pass in desktop/emulated-phone Chromium; physical-device/Safari coverage is not claimed.
 
+Local motion refinement, 2026-12-01: hover/Pause/Play ease between rest and cruising speed over 400ms. Expanded artwork stays aligned with its source during deceleration. Mouse drag release adds bounded, decaying momentum without bounce; direct input takes control immediately, and a held drag does not launch a glide. Native touch momentum remains native. Reduced motion skips added easing/inertia; keyboard focus, modal inspection and hidden panels stop directly. The larger eased Next/Previous controls retain explicit playback state. Source: `src/work-mosaic{,-showing}.js`; 94 existing and 19 dedicated local Chromium cases pass. This follow-up is not deployed.
+
 
 
 
