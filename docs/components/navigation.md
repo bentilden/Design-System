@@ -31,6 +31,13 @@ review_status: needs audit
 
 # Navigation
 
+## Shared Section Modes — Production 2026-12-01
+
+Verified production runtime `d866bfe`, frontend source `19ff042`: Work offers Portfolio/Posts, Food Explore/Posts, Places Map/Mosaic/Posts. Desktop controls straddle the global-header/content boundary without an extra section title. On phones, one section row contains the title/icon and horizontally centered control. Map/Mosaic retain toolbar clearance; Posts across all sections share white desktop spacing with the additional 10px gap. Places location pills can use the available toolbar width. Food has no landing-page jump menu.
+
+Work/Food progressively enhance native view links with Alpine in-place switching; URL/history, selected state and retained panel/filter/carousel state follow the active view. Loading/failure is announced, a failed request retains the current panel with native fallback, and direct/no-JavaScript links and numbered pagination stay native. Places keeps its reactive views. Section controls layer above expanded Work artwork, which layers above the ordinary global header/content; dialogs retain their existing higher layers. Sources: `category.twig`, `_components/{section-view-navigation,segmented-control}.twig`, `_places/index.twig`, `src/section-browser.js`. Live desktop/emulated-phone release checks pass; these do not establish physical-device or screen-reader coverage. Earlier local/staging notes below are historical for the released behavior.
+
+
 Local interface-icon standardization, 2026-10-17: the touched icons now use the shared [Lucide 1.5-stroke component](icons.md). The development/staging context fixture preserves previous glyphs for review; this change has not been deployed.
 
 Global navigation pairs a compact signature with ordinary links and stable header dimensions. The Personal Index mobile follow-up approved and deployed on 2026-09-28 opens a full-screen overlay above the stationary page. It supersedes the initial compact inline disclosure; earlier implementation and verification records retain their historical scope.

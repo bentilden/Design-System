@@ -27,6 +27,13 @@ review_status: needs audit
 
 # Areas of Interest
 
+## Work Release — 2026-12-01
+
+Verified production runtime `d866bfe`, frontend source `19ff042`: Work opens with a logo-only rolling mosaic, three rows within its existing 335/495px height, square cells and 5px Neutral200 dividers. Its centered hover enlarges 1.025× with gentle entrance and tile handoff; pause and Previous/Next remain. There is no contents chooser, link beneath the mosaic or bottom Logos strip. Each tile opens the shared Logo viewer. The editorial catalogue retains existing published project stories, and category tabs appear only when eligible curated projects use that category; unknown/empty filters recover to All work. Newly authored portfolio stories are withheld. The independent Logos collection contains 26 marks with grouped variants and optional links to existing public projects in the viewer. Native schema/relations and media are independent from the project catalogue.
+
+Sources: `_work/{index,mosaic,mosaic-showing,mosaic-controls,filters,catalogue}.twig`, `_logos/grid.twig`, `src/work-mosaic{,-showing}.js`. Live desktop/emulated-phone checks pass; physical-device/Safari coverage is not claimed. Earlier local/staging records below retain their historical scope.
+
+
 Areas of Interest are the broad subject lanes for posts. They replaced the older "content type" language and are the current source of topic icons, listing routes, article topic classes, and broad navigation.
 
 ## Destination-Owned Identity
