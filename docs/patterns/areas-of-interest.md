@@ -33,6 +33,9 @@ Verified production runtime `d866bfe`, frontend source `19ff042`: Work opens wit
 
 Sources: `_work/{index,mosaic,mosaic-showing,mosaic-controls,filters,catalogue}.twig`, `_logos/grid.twig`, `src/work-mosaic{,-showing}.js`. Live desktop/emulated-phone checks pass; physical-device/Safari coverage is not claimed. Earlier local/staging records below retain their historical scope.
 
+Local follow-up, 2026-12-01: incomplete three-row logo mosaic columns append one or two repeated marks from the middle of the renderable collection. Authored logos retain their original order and all appear before the repeats. Empty or already complete collections receive none. The current 26-logo collection renders 27 cells; the standalone collection remains 26. Source: `_work/mosaic-showing.twig`; rendered empty/small/complete/incomplete collections and desktop/mobile/native links verified locally. This follow-up is not yet deployed.
+
+
 
 Areas of Interest are the broad subject lanes for posts. They replaced the older "content type" language and are the current source of topic icons, listing routes, article topic classes, and broad navigation.
 
