@@ -39,6 +39,9 @@ Production motion update, 2026-12-01, runtime `dbe5c26` with eased-button follow
 
 Closing a pointer-opened viewer restores focus without creating a keyboard/hover hold, so a playing mosaic resumes; a stationary pointer must move before hover inspection re-engages. A real keyboard opener keeps its focus hold until focus leaves, and deliberate pauses/reduced-motion startup remain intact. Next/Previous use native smooth scrolling with browser easing, retaining paused state and current row offsets afterward; reduced motion uses an immediate step. Sources: `_work/{mosaic,mosaic-showing}.twig`, `src/work-mosaic.js`, `scripts/qa-work-mosaic-hover-browser.mjs`. Desktop and emulated-phone Chromium checks cover rates, loop seams/coverage, keyboard reachability, viewer return and manual easing. Physical-device/Safari and screen-reader coverage are not claimed.
 
+Local refinement, 2026-12-01: Next/Previous preserve explicit playback state instead of selecting Pause. A playing mosaic continues after the eased step; a paused mosaic remains paused. Native movement finishes before automatic scroll writes resume. Local travel is 1.25× the previous responsive distance, with immediate reduced-motion steps. This supersedes the manual-button pause rule for local development only; the production note above retains its release scope. Source: `src/work-mosaic.js`.
+
+
 
 
 Areas of Interest are the broad subject lanes for posts. They replaced the older "content type" language and are the current source of topic icons, listing routes, article topic classes, and broad navigation.
