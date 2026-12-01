@@ -219,17 +219,17 @@ The nutrient table stays semantic and captioned. Ordinary rows use 14/24 px type
 
 This is a visual treatment of the existing editorial fields. The twelve available nutrient rows, labels, units, authored numbers, empty-field omission and zero handling remain; no serving weights, daily-value percentages or calculated nutrition are synthesized. Chromium checks at 320/390/640/768/1440 px confirm shared-column alignment, responsive fit, all twelve preserved demo values and print visibility. The wider recipe suite covers optional-section fallback and navigation.
 
-Border-color refinement, 2026-10-21: Nutrition now uses a softer Neutral 200 outer outline, retaining Neutral 300 internal rules. Step ingredient tables use Neutral 200 for outline and row separators. ### Search Structured Data
-
-Deployed 2026-11-29 in runtime `b4156a7`. Schema.org defines the structured data for published recipes. Recipe JSON-LD uses the same ingredient names, preparation, and quantity formatter as the visible table. Each HowToStep links to its instruction in the Steps panel. Main Image, when present, supplies the original URL and 16:9, 4:3, and square crops where its resolution supports them. The markup uses the published total time and includes supported per-serving nutrition whenever authored. Yield uses the numeric serving count if present and the authored yield text otherwise. [Schema.org Recipe](https://schema.org/Recipe) · [Schema.org NutritionInformation](https://schema.org/NutritionInformation)
-
-The Food index at `/cooking` emits an ItemList for its visible recipes, including photo-free recipes and collections with one item. Positions follow the featured recipe and the remaining cards in display order. Draft previews omit Recipe markup. [Schema.org ItemList](https://schema.org/ItemList)
-
-The introduction facts box and its row dividers retain Neutral 300. This supersedes the October 20 all-Neutral-300 Nutrition treatment on local dev only. See the [border and divider rules](../foundations/color.md#border-and-divider-rules) for the reusable roles.
+Border-color refinement, 2026-10-21: Nutrition now uses a softer Neutral 200 outer outline, retaining Neutral 300 internal rules. Step ingredient tables use Neutral 200 for outline and row separators. The introduction facts box and its row dividers retain Neutral 300. This supersedes the October 20 all-Neutral-300 Nutrition treatment on local dev only. See the [border and divider rules](../foundations/color.md#border-and-divider-rules) for the reusable roles.
 
 Scoped October 21 verification: three recipes across 320/375/390/640/768/1440 px pass step table geometry, shared 4 px quantity/unit boundaries, 4 px Neutral 200 outlines, 12 px corners, print visibility and no overflow/page errors. Nutrition checks confirm its 6 px Neutral 200 outline, 1.05 title leading, 4 px split-layout Calories gap and all twelve authored rows. Existing recipe and required release QA pass. Local implementation only; no production deployment is included.
 
 ## Metadata, Images And Print
+
+### Search Structured Data
+
+Deployed 2026-11-29 in runtime `b4156a7`. Schema.org defines the structured data for published recipes. Recipe JSON-LD uses the same ingredient names, preparation, and quantity formatter as the visible table. Each HowToStep links to its instruction in the Steps panel. Main Image, when present, supplies the original URL and 16:9, 4:3, and square crops where its resolution supports them. The markup uses the published total time and includes supported per-serving nutrition whenever authored. Yield uses the numeric serving count if present and the authored yield text otherwise. [Schema.org Recipe](https://schema.org/Recipe) · [Schema.org NutritionInformation](https://schema.org/NutritionInformation)
+
+The Food index at `/cooking` emits an ItemList for its visible recipes, including photo-free recipes and collections with one item. Positions follow the featured recipe and the remaining cards in display order. Draft previews omit Recipe markup. [Schema.org ItemList](https://schema.org/ItemList)
 
 The introduction facts box retains servings and prep/active/total times. Print recipe is a separate action beneath the box, outside the facts definition list and border. Facts remain visible when printing; the action is hidden. Without JavaScript the authored facts still render, while browser printing remains available through the browser command. Nutrition is reached through the segmented control. Main images use the shared responsive-image component and priority loading; step images remain lazy. Captions and credits stay with their images.
 
