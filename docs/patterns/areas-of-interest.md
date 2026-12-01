@@ -150,3 +150,10 @@ Sources: local runtime `2f93125` and frontend `9f888f7`; `modules/work/{Taxonomy
 
 
 Local section-view enhancement, 2026-11-30: actual Work Portfolio/Posts and Food Explore/Posts now switch in place through native HTML fetched on first use, retaining live view state for return visits. Direct server rendering, no-JavaScript links and native pagination remain available. See [navigation](../components/navigation.md) for behavior, source and verification limits. Places retains its existing view controller. No content-model changes or production release.
+
+
+### Scrolling Work Mosaic Hover
+
+Local refinement, 2026-12-01: the scrolling mosaic previews mouse-hovered or keyboard-focused project/logo tiles at **1.1×**, centered on their unchanged source rectangle. Retain the logo grid's 250 ms `cubic-bezier(0.2,0,0.2,1)` easing and subtle shadow; the stationary logo grid keeps its 1.22× scale. No rotation, ripple, translation or inner-image zoom. Reduced motion removes the transition; touch activates normally and retains native swiping.
+
+The raised layer escapes vertical scrollport clipping while the page edges contain horizontal overflow. Neighboring cells, seams and band height stay fixed. Preview pauses automatic movement and retains each tile's native project/viewer destination. The visual copy is excluded from keyboard/gallery collections. Exit/Escape, drag, scroll, resize, collection switches and section hiding clear it. Sources: runtime `templates/_work/mosaic.twig`; frontend `src/work-mosaic.js`, `src/work-mosaic-showing.js`, `scripts/qa-work-mosaic-hover-browser.mjs`. Local Chromium verifies 49 focused cases with native media and emulated touch; physical devices and other engines remain unverified. Media/assets are unchanged; not deployed.
