@@ -40,6 +40,13 @@ review_status: needs audit
 
 # Galleries
 
+## Photo, Logo And Page — Production 2026-12-01
+
+Verified production runtime `d866bfe`, frontend source `19ff042`: the shared viewer automatically selects Photo, Logo or Page for each image, with no visitor mode switch. Stored `layout` remains the native value for Page. Photo keeps its dark Neutral950 shell; Logo and Page use Neutral200 across backdrop, header and captions. Original image fields remain intact. Complete-image fitting respects the artwork rather than cropping it; Logo retains restrained fit bounds.
+
+All modes use Photo’s top-right desktop minus/percentage/plus/Fit controls beside Close, with no separate Fit width or 100% actions. Below 768px, shared gestures provide pinch/zoom, panning, double-tap fit/actual size, horizontal navigation and vertical dismissal. Mixed collections update presentation per image. Logos open original/variant families in authored order; an eligible public story supplies View project, otherwise it is absent. Native image hrefs remain available without JavaScript. Sources: `_components/{photo-viewer,photo-viewer-item}.twig`, `_logos/grid.twig`, `src/photo-viewer.js`. Actual live Logo opening and shared controls were checked at 390/1440px; Page/Photo shell cases also used browser-only payload fixtures with live media. New portfolio stories remain unpublished. Physical-device/Safari and screen-reader coverage are not claimed. Earlier development investigations below retain their historical scope.
+
+
 Local interface-icon standardization, 2026-10-17: the touched icons now use the shared [Lucide 1.5-stroke component](icons.md). The development/staging context fixture preserves previous glyphs for review; this change has not been deployed.
 
 Galleries support both browsable grids and inline photographs. The same full-image viewer now serves gallery blocks, featured images, [Places Map and Mosaic](../patterns/places.md), and the Posts stream.
