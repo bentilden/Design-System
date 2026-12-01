@@ -43,6 +43,8 @@ Production navigation refinement, 2026-12-01, runtime `6e6f892` / frontend `f101
 
 Local motion refinement, 2026-12-01: hover/Pause/Play ease between rest and cruising speed over 400ms. Expanded artwork stays aligned with its source during deceleration. Mouse drag release adds bounded, decaying momentum without bounce; direct input takes control immediately, and a held drag does not launch a glide. Native touch momentum remains native. Reduced motion skips added easing/inertia; keyboard focus, modal inspection and hidden panels stop directly. The larger eased Next/Previous controls retain explicit playback state. Source: `src/work-mosaic{,-showing}.js`; 94 existing and 19 dedicated local Chromium cases pass. This follow-up is not deployed.
 
+Local gesture clarification, 2026-12-01: dragging, touch swiping and horizontal-wheel navigation preserve selected playback. A playing mosaic resumes after its glide/native scroll settles, including when the pointer remains stationary over the artwork; a new pointer move restores hover inspection. Native touch/wheel inertia finishes before automatic writes resume. Only the Pause control selects a persistent user pause; an existing explicit pause and reduced-motion startup remain intact. This supersedes the earlier persistent drag/wheel pause rule locally. Source: `src/work-mosaic.js`; production is unchanged.
+
 
 
 
