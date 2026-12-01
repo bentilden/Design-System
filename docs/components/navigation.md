@@ -186,3 +186,10 @@ Places location-pill width, local 2026-11-30: at the 1024px two-column explorer 
 
 
 Posts spacing refinement, local 2026-11-30: add 10px above the chronological stream at desktop widths (768px+), equally in Places, Work and Food. Mobile spacing is unchanged. This supersedes the earlier desktop Posts gap measurement while retaining its cross-section consistency. Source: uncommitted `_components/section-posts.twig` and `_places/index.twig`, using `md:pt-[10px] md:bg-white`; the added space matches the white start of the first article. Background correction verified after reactive switches at mobile/desktop widths locally.
+
+
+### Section Controls And Raised Artwork Layers
+
+Local correction, 2026-12-01: keep the section view control above expanded Work mosaic artwork, with the ordinary global header and page content below that artwork. Section view navigation uses `z-50`; the raised mosaic preview uses `z-30`. The shared header wrapper is positioned without a z-index, so it cannot trap the segmented control and header in one stacking context. This applies to Work/Food navigation and the enhanced/native Places control. Geometry, the 1.1× mosaic scale and timing stay unchanged. Full-screen navigation and image-viewer dialogs retain their existing higher layers.
+
+Sources: runtime `templates/_components/global-header.twig`, `templates/_components/section-view-navigation.twig`, `templates/_places/view-navigation.twig`; frontend `scripts/qa-work-mosaic-hover-browser.mjs`. Local hit-testing verifies top-row artwork over the header and controls over intersecting artwork at 800/1440px for both project/logo collections. The 57 mosaic, 37 section-browser and 16 focused header/Places/mobile-navigation cases pass. Chromium/emulated viewports only; local, not deployed.
