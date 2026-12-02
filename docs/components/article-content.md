@@ -23,7 +23,7 @@ source:
   - bentilden.com/modules/content/Images.php
   - bentilden.com/templates/svg/photography.twig
   - bentilden.com/templates/svg/cooking.twig
-  - bentilden.com/templates/_matrix/featuredImage2.twig
+  - bentilden.com/templates/_matrix/featuredImageMedia.twig
   - bentilden.com-css/src/components/site.css
 classes:
   - bt-article
@@ -45,6 +45,12 @@ review_status: needs audit
 Scoped development implementation, 2026-12-01, runtime `210528a` and frontend `278a1e0`: narrative paragraphs/headings/lists/tables are authored directly in CKEditor Content, with native embedded entries in reading order. Story, Work, Recipe Overview and Cheat Sheet Background support Gallery embeds and [Captioned image sizes](captioned-image.md#development-content-profiles). Both standard and Work editors display **Content**. Gallery/Featured Image use **Commentary**, keeping their defining primary-media layouts and current illustration width. Structured recipe/reference fields and About retain their existing roles.
 
 The document renderer preserves complete authored HTML wrappers across entry chunks. Prose keeps its reading measure while enhanced media can use the page container. Work uses Alpine to hide complete prose branches while leaving embedded media visible, including media within lists and quotations; ordinary reading remains available without JavaScript. Feed output follows document order; Recipe/Cheat Sheet print keeps its existing text-focused presentation and omits media components. Styling uses inline Tailwind utilities. This is verified development behavior, not a staging/production release claim.
+
+Development editor follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`: **Call to Action** replaces Button (`callToAction`); Gallery uses `imageGallery`, the retained primary-image wrapper uses `featuredImageMedia`. Entry identities and content are retained. Work artwork uses a palette icon; comparison uses columns; Video uses film. Owner-assigned Call to Action/Gallery/HTML icons are preserved.
+
+**Video** generalizes Work motion as the same native entry type. A dedicated toolbar button in Story, Work, Recipe Overview and Cheat Sheet Background opens its native editor: choose an upload or YouTube/Vimeo URL, with optional caption/credit and an upload poster. New uploads use Content Images; existing files remain valid. Responsive provider players are lazy and titled, never autoplay, and have a direct provider link. Native uploads retain visible controls. Work Hide text leaves the video visible while hiding captions; feeds keep page/provider Watch links and text; print omits media. Commentary retains its narrower supporting-image policy. The stock media URL toolbar is removed; the single Video component handles both sources.
+
+**Drop cap paragraph** follows Paragraph in the block dropdown; the old sole Styles option is removed. Only paragraphs receive `bt-dropcap`, including paragraphs within lists/quotes. Choosing Paragraph or a heading removes the preset. Existing paragraph markup survives native save/reopen; inline utilities target `p.bt-dropcap`. Source: `modules/content/{Composition,EditorSchema,Video}.php`, `_components/video.twig`, matching native config; local native save/reopen and 390/1440 Chromium checks passed. Provider frames were stubbed during browser QA; actual provider playback and other browsers are not claimed.
 
 Local update, 2026-10-18: the approved topic header replaces the previously retained filled category artwork with the CMS-selected [Lucide identity](icons.md). This implementation is uncommitted above runtime `0221ddc` and frontend `f2ff4d5`; it has not been deployed.
 

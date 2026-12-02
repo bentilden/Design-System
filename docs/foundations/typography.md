@@ -14,7 +14,7 @@ source:
   - bentilden.com/templates/_layout.twig
   - bentilden.com/templates/_components/entry-header.twig
   - bentilden.com/templates/_matrix/text.twig
-  - bentilden.com/templates/_matrix/featuredImage2.twig
+  - bentilden.com/templates/_matrix/featuredImageMedia.twig
 classes:
   - font-sans
   - font-display
@@ -169,10 +169,12 @@ Long-form content uses Tailwind Typography with `max-w-prose` to keep line lengt
 
 ## Drop Cap
 
+Development follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`: **Drop cap paragraph** is a block-dropdown preset immediately after Paragraph, replacing the sole Styles menu option. It converts to a paragraph with `bt-dropcap`; existing markup needs no content migration. Paragraphs inside lists/quotes remain eligible, but the outer list/quote/heading never receives this preset. Current inline selectors explicitly target `p.bt-dropcap` in both legacy Text and Content wrappers. Installed-CKEditor editing, native save/reopen, and 390/1440 Chromium checks passed. Recipe Overview retains its existing normal-sized initial override.
+
 The author-supplied `bt-dropcap` class remains a content hook in stored rich text. Its styling is applied by inline descendant utilities on the `_matrix/text.twig` wrapper, so existing content needs no migration.
 
 ```html
-<div class="bt-text max-w-prose prose [&_.bt-dropcap]:first-letter:text-[5.25em] [&_.bt-dropcap]:first-letter:leading-[0.9] [&_.bt-dropcap]:first-letter:font-bold [&_.bt-dropcap]:first-letter:text-neutral-500 [&_.bt-dropcap]:first-letter:mr-3 [&_.bt-dropcap]:first-letter:float-left">
+<div class="bt-text max-w-prose prose [&_p.bt-dropcap]:first-letter:text-[5.25em] [&_p.bt-dropcap]:first-letter:leading-[0.9] [&_p.bt-dropcap]:first-letter:font-bold [&_p.bt-dropcap]:first-letter:text-neutral-500 [&_p.bt-dropcap]:first-letter:mr-3 [&_p.bt-dropcap]:first-letter:float-left">
   ...
 </div>
 ```
