@@ -78,7 +78,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `homeSections` | Homepage section types | Ordered, independently enabled sections on the Homepage single. |
 | `homeFeatures` | Homepage feature | Ordered post placements inside Photography, Work, and Cooking sections. |
 
-Scoped authoring cleanup, 2026-12-01, runtime `8d893f8`: Story, Gallery and Featured Image retain their ordinary content fields and omit Work presentation/organization controls. Work project owns the ordered `workBody`; project selectors require that native type. The shared `text` field displays **Rich text** without changing its handle or editor settings. Work's field displays **Work project content**, with **Project content** in its layout and **Add content** in its insertion menu. See the [Work authoring boundary](../patterns/areas-of-interest.md#work-portfolio-presentation).
+Scoped authoring cleanup, 2026-12-01, runtime `8d893f8`, verified natively in development/staging/production and in 390/1440 px Chromium: Story, Gallery and Featured Image retain their ordinary content fields and omit Work presentation/organization controls. Work project owns the ordered `workBody`; project selectors require that native type. The shared `text` field displays **Rich text** without changing its handle or editor settings. Work's field displays **Work project content**, with **Project content** in its layout and **Add content** in its insertion menu. See the [Work authoring boundary](../patterns/areas-of-interest.md#work-portfolio-presentation).
 
 ## Homepage Composition
 
