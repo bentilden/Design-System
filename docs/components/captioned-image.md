@@ -13,6 +13,8 @@ source:
   - bentilden.com/config/project/fields/captionedImageAsset--a8b3744c-5b0e-4c7f-b363-6b2d539954ec.yaml
   - bentilden.com/config/project/fields/hideCredit--2f99d0b5-5f0d-4c66-b93c-4cd29ead6437.yaml
   - bentilden.com/templates/_matrix/text.twig
+  - bentilden.com/templates/_components/content.twig
+  - bentilden.com/modules/content/CompositionSchema.php
   - bentilden.com/templates/_components/text-content.twig
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/templates/_components/responsive-image.twig
@@ -43,6 +45,12 @@ review_status: needs audit
 ---
 
 # Captioned Image
+
+## Development Content Profiles
+
+Scoped development implementation, 2026-12-01, runtime `210528a` and frontend `278a1e0`: one Captioned image entry type now supports **Small**, **Text width**, **Wide**, and **Page width** in Story Content, Work Content, Recipe Overview and Cheat Sheet Background. Native field conditions expose Size only in the standard and Work Content editors. Maximum widths are 24 rem, the existing prose measure, 64 rem, and the available page container; images retain proportions and shrink to fit narrow screens. Gallery/Featured Image Commentary retains its existing illustration width, including images pasted with a larger stored size. Caption/credit/alt/viewer ownership is unchanged.
+
+The surrounding body is now one CKEditor document with embedded entries in these development contexts. Standard and Work editor labels both read **Content**; the gallery/photo accompaniment is **Commentary**. About, recipe instructions and Reference content retain their prior capabilities. This section describes development only; it does not establish a staging or production rollout. Native forms/draft save/reopen and Chromium at 390/1440 px were verified; physical drag/drop, Safari, physical devices and assistive technology were not re-audited. See [Article Content](article-content.md#development-ckeditor-bodies).
 
 Captioned image inserts one editorial image into [Story Text](matrix-blocks.md#embedded-captioned-images). The Text editor retains its existing **Image** button. Native nested-entry image mode creates one placement per selected asset; multiple selected images become separate entries in order, rather than a gallery. It is implemented in development, staging, and production.
 
