@@ -146,6 +146,8 @@ Scoped source review, 2026-09-28: the location fields/layouts, category label, a
 
 Production follow-up, 2026-11-25: runtime `9eb44a1` deploys the accepted model and compact print to staging and production. Twelve existing monthly seasonal articles now use Cheat Sheet with native identities, original URLs/dates, metadata, photos and hidden-from-stream flags retained. The year-round overview remains Featured Image; Air-frying remains an unpublished local draft. Complete RSS supports ordered references without adding hidden monthly posts to the public feed. Both environments passed native configuration/content checks and all-twelve responsive/no-JavaScript/print checks. Earlier local-only statements below are historical checkpoints.
 
+Development follow-up, 2026-12-01, runtime `84c775d`. The **Background** tab uses a single Content editor for text and Captioned image embeds. **Metadata → Preview Image** remains the explicit image for the Food listing and social sharing. Existing Background photos were migrated into the Content editor in local development.
+
 Scoped v1 acceptance, 2026-11-25: local runtime work based on `5a4ad3f`
 adds Cheat Sheet within Posts through `modules/cheatsheets/Schema.php` and generated
 Project Config. Title, summary, subject, tags and preview image reuse existing
