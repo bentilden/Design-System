@@ -107,7 +107,7 @@ Rendering update, 2026-10-17: the homepage refactor in runtime `ad8ae26`, verifi
 | `images` | Assets | Gallery block images. |
 | `image2` | Asset, max 1 | Optional recipe step image in current project config. |
 | `caption` | Plain text | Visible image caption metadata. |
-| `details` | Plain text | Micro metadata shown below captions. |
+| `imageDetails` | Plain text | Image details and credit; local handle update, 2026-12-01. |
 | `optimizedImages` | ImageOptimize | Responsive editorial image source set. |
 | `optimizedThumbnails` | ImageOptimize | Responsive thumbnail source set. |
 
@@ -227,3 +227,8 @@ on 2026-11-25; this is not a deployment or a physical-printer audit.
 
 Print checkpoint source: runtime `b15939a`; browser/pagination QA `ef1a59f`.
 These original commits were integrated into production release `9eb44a1`. Live-page QA is published through frontend `213bc8f`. January, October and November each fit one Letter/A4 page in staging and production at 100% with half-inch margins; all twelve retain their groups in print markup. This is Chromium PDF evidence, not a physical-printer or all-month pagination audit. Local Air-frying proofs remain separate and do not imply publication.
+
+
+Local field naming update, 2026-12-01, uncommitted above runtime `13f3a40`: `catalogIngredient` / `ingredientOriginalText` distinguish the catalog relation from original wording; `homeRecentAreas` names the actual topic selection. Recipe timings use `recipePrepMinutes`, `recipeActiveMinutes`, `recipeTotalMinutes` and descriptive `recipePrepTimeText`, `recipeCookTimeText`, `recipeTotalTimeText`. Button text is `buttonLabel`; asset details use `imageDetails`; map controls use `photoMapPosition` and `photoMapPositionMode`; artwork backgrounds use `workBackgroundColor`. Field/layout identities and stored content remain. Dated production examples above retain their original handles. No production application is claimed. Source: matching Project Config field files and native PHP/Twig consumers.
+
+Production field-name update, 2026-12-01, runtime `7617e91`: fifteen fields retain their identities and content while adopting clearer names and handles. Recipe rows use `catalogIngredient` / `ingredientOriginalText`; Step uses `stepInstructions`. Times use `recipePrepMinutes`, `recipeActiveMinutes`, `recipeTotalMinutes` and descriptive `recipePrepTimeText`, `recipeCookTimeText`, `recipeTotalTimeText`. Recently added selects `homeRecentAreas`; Button text is `buttonLabel`; asset details use `imageDetails`; map controls use `photoMapPosition` / `photoMapPositionMode`; artwork backgrounds use `workBackgroundColor`. Native staging/production config, retained IDs/layouts and exact protected-content fingerprints were verified. Dated older examples retain their previous handles. Sources: matching Project Config files and PHP/Twig consumers. This production confirmation supersedes the December 1 local-only field-naming observations above.

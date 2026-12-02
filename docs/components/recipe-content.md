@@ -172,13 +172,15 @@ Chromium geometry checks across the three dev examples at 320/375/390/640/768/14
 
 ## Step Anatomy And Authoring
 
-The Step model retains required instruction text and supports these fields. The `stepInstructions` handle below reflects the local rename on 2026-12-01; deployed configurations still use the earlier contextual `text` until release.
+Local field naming update, 2026-12-01, uncommitted above runtime `13f3a40`: ingredient rows now select `catalogIngredient` and retain `ingredientOriginalText` for original wording. Numeric timings are `recipePrepMinutes`, `recipeActiveMinutes` and `recipeTotalMinutes`; source-text timings end in `TimeText`. Prep time help describes ordinary preparation, as confirmed by the owner. Editor labels identify minutes versus text, and help explains which values supply page/print facts or RSS. Field/layout identities and stored values are retained; no production application is claimed. Sources: the corresponding Project Config fields, `recipe-info.twig`, `_feed/recipe.twig` and `PaprikaSource.php`.
+
+The Step model retains required instruction text and supports these fields. The `stepInstructions` handle is deployed in runtime `7617e91`, retaining its existing field identity.
 
 | Field | Behavior |
 | --- | --- |
 | `stepHeading` | Optional short heading; the step number remains when absent. |
 | `stepIngredients` | Optional ordered Matrix of Step ingredient entries. Empty lists produce no ingredient header. |
-| `sharedIngredient` | Required within each Step ingredient. Select a name from the shared Ingredients catalog. |
+| `catalogIngredient` | Required within each Step ingredient. Select a name from the shared Ingredients catalog. |
 | `stepIngredientQuantity` | Optional step amount. A blank value displays the name and any step-specific preparation. |
 | `unit` | Optional unit for the amount in this step. |
 | `ingredientPreparation` | Optional preparation, substitutions, or other wording for this step. |
@@ -268,3 +270,5 @@ Nutrition follow-up committed locally on 2026-10-20 in runtime `fa04576`: the la
 
 
 Production follow-up, 2026-10-21: runtime `4f5f7fb` is deployed and source-verified, including shared Editorial tables in regular articles and recipe Overview, the open Measurement-list edge, and the refined metadata inset with single-time handling. Public CSS bytes match the commit. Live page/browser and deployed-server QA pass; that stylesheet passes all 28 native dev route/viewport comparisons at 320/390/768/1440 px, plus keyboard scrolling, caption positioning, resize focus and print checks. Specialized recipe table styles remain intact. Production has no recipe entries; fixtures remain on dev and no production demo content was added. Earlier local-only checkpoints above are historical. Cross-browser and screen-reader audits remain outside this verification. See the [table adoption receipt](../assets/reports/article-editorial-adoption-2026-10-21.json).
+
+Production field-name update, 2026-12-01, runtime `7617e91`: Recipe rows select `catalogIngredient` and retain `ingredientOriginalText` as original wording; Step instructions use `stepInstructions` globally and in the layout. Numeric timings are `recipePrepMinutes`, `recipeActiveMinutes`, `recipeTotalMinutes`; descriptive timings are `recipePrepTimeText`, `recipeCookTimeText`, `recipeTotalTimeText`. Editor labels distinguish minutes from text, and Prep help describes ordinary preparation. Numeric values supply page/print facts; the descriptive fields retain RSS wording/fallbacks. Field/layout identities and stored values are preserved. Native staging/production config, release QA and live browser checks passed. Sources: matching Project Config fields, recipe templates and `modules/recipes/PaprikaSource.php`. This production confirmation supersedes the December 1 local-only field-naming observations above.
