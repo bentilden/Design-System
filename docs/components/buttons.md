@@ -8,7 +8,7 @@ audience:
   - development
 source:
   - bentilden.com-css/src/components/button.css
-  - bentilden.com/templates/_matrix/button.twig
+  - bentilden.com/templates/_matrix/callToAction.twig
 classes:
   - bt-button
 accessibility:
@@ -21,6 +21,8 @@ review_status: needs audit
 ---
 
 # Buttons
+
+Development naming update, 2026-12-01, runtime `9f892a8` / frontend `a50a198`: the former Button entry is **Call to Action** (`callToAction`), retaining its native identity, owner-assigned bullhorn icon, `buttonLabel` / `buttonUrl` fields and rendered button treatment. Earlier references to the Button entry retain their dated names.
 
 Buttons are compact, quiet, and utility-driven.
 

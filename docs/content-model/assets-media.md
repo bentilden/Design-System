@@ -16,8 +16,8 @@ source:
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
   - bentilden.com/templates/_components/entry-preview-image.twig
-  - bentilden.com/templates/_matrix/featuredImage2.twig
-  - bentilden.com/templates/_matrix/gallery2.twig
+  - bentilden.com/templates/_matrix/featuredImageMedia.twig
+  - bentilden.com/templates/_matrix/imageGallery.twig
   - bentilden.com/templates/image.twig
   - bentilden.com/scripts/content-qa.php
   - bentilden.com/modules/places/LocationResolver.php

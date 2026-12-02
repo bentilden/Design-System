@@ -146,7 +146,7 @@ Scoped source review, 2026-09-28: the location fields/layouts, category label, a
 ## Audit Notes
 
 - The content model is tightly coupled to template naming conventions.
-- Matrix block v2 names (`gallery2`, `featuredImage2`) appear to be current even though display names remain "Gallery" and "Featured Image".
+- Development naming follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`: `gallery2` → `imageGallery`, `featuredImage2` → `featuredImageMedia`, Button → Call to Action (`callToAction`), Work motion → Video (`video`). Native identities are retained; root Gallery/Featured Image Post types stay distinct. Dated production observations retain their prior handles.
 - Asset metadata fields are important design-system inputs because captions, details, alt behavior, and responsive image output depend on them.
 
 ## Related Pages

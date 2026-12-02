@@ -18,10 +18,10 @@ source:
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/templates/_matrix/heading.twig
   - bentilden.com/templates/_matrix/callout.twig
-  - bentilden.com/templates/_matrix/button.twig
+  - bentilden.com/templates/_matrix/callToAction.twig
   - bentilden.com/templates/_matrix/html.twig
-  - bentilden.com/templates/_matrix/featuredImage2.twig
-  - bentilden.com/templates/_matrix/gallery2.twig
+  - bentilden.com/templates/_matrix/featuredImageMedia.twig
+  - bentilden.com/templates/_matrix/imageGallery.twig
 classes:
   - bt-control-*
   - bt-text
@@ -45,7 +45,9 @@ review_status: needs audit
 
 # Matrix Blocks
 
-Matrix blocks are the main article composition system. The Story field currently offers Text, Button, and HTML entries. Separate Featured Image and Gallery fields compose media entries, while the template directory also retains older Heading and Callout renderers.
+The following Matrix inventory describes the retained earlier composition system. Development now authors prose in CKEditor Content/Commentary with embedded entries; see [Article Content](article-content.md#development-ckeditor-bodies). The retained Story field offers Text, Call to Action, and HTML entries. Separate Featured Image and Gallery fields compose media entries, while the template directory also retains older Heading and Callout renderers.
+
+Development naming follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`: `button` → `callToAction`, `gallery2` → `imageGallery`, `featuredImage2` → `featuredImageMedia`, and `workMotion` → `video` retain native entry identities. Dated observations below keep historical names. Image insertion has one toolbar route; Video has its own native toolbar button in full Content contexts. These changes are not a remote release claim.
 
 ## Resolver Contract
 
@@ -73,10 +75,10 @@ That means every block type can be targeted for styling, audits, and QA even whe
 | Text | `_matrix/text.twig` | Story | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
 | Heading | `_matrix/heading.twig` | Legacy template; no current entry type | Section heading with optional divider. |
 | Callout | `_matrix/callout.twig` | Legacy template; no current entry type | Highlighted editorial aside with optional author-supplied class. |
-| Button | `_matrix/button.twig` | Story | Centered call to action using the shared `bt-button` class. |
+| Call to Action | `_matrix/callToAction.twig` | Retained Story; Content/Commentary embeds | Centered call to action using the shared `bt-button` class. |
 | HTML | `_matrix/html.twig` | Story | Raw HTML escape hatch. Use sparingly. |
-| Featured Image | `_matrix/featuredImage2.twig` | Separate Featured Image field | Single editorial image with caption, details, and the shared photo viewer. |
-| Gallery | `_matrix/gallery2.twig` | Separate Gallery field | Multi-image or inline gallery with responsive optimized images and the shared photo viewer. |
+| Featured Image | `_matrix/featuredImageMedia.twig` | Separate Featured Image field | Single editorial image with caption, details, and the shared photo viewer. |
+| Gallery | `_matrix/imageGallery.twig` | Separate Gallery field | Multi-image or inline gallery with responsive optimized images and the shared photo viewer. |
 
 Scoped source observation, 2026-10-03: website `5871297`, `config/project/fields/story--82df7a16-b54f-44fd-a55c-53b1b578e478.yaml`, and `config/project/entryTypes` confirm that Story enables Text, Button, and HTML only. Heading and Callout have template files but no corresponding current entry-type YAML. Template presence alone does not establish an available authoring option. The inspected configuration and templates were committed; the checkout contained unrelated changes. No rendered check was performed for this observation.
 
@@ -90,7 +92,7 @@ Scoped configuration update, 2026-10-03: the Text field toolbar adds Fullscreen 
 - Every nested entry type needs a useful title format.
 - Media blocks should show a thumbnail in card views.
 - Raw HTML blocks should be rare and clearly labeled.
-- Calls to action should use the Button block unless a template needs a bespoke link treatment.
+- Calls to action should use the Call to Action entry unless a template needs a bespoke link treatment.
 
 ## Embedded Captioned Images
 

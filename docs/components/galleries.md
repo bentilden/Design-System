@@ -9,9 +9,9 @@ audience:
   - content
 source:
   - bentilden.com/templates/_matrix/gallery.twig
-  - bentilden.com/templates/_matrix/gallery2.twig
+  - bentilden.com/templates/_matrix/imageGallery.twig
   - bentilden.com/templates/_matrix/featuredImage.twig
-  - bentilden.com/templates/_matrix/featuredImage2.twig
+  - bentilden.com/templates/_matrix/featuredImageMedia.twig
   - bentilden.com/templates/_components/photo-viewer-item.twig
   - bentilden.com/templates/_components/photo-viewer.twig
   - bentilden.com/modules/places/PhotoViewerMedia.php
