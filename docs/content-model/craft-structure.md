@@ -102,7 +102,7 @@ Rendering update, 2026-10-17: the homepage refactor in runtime `ad8ae26`, verifi
 | `images` | Assets | Gallery block images. |
 | `image2` | Asset, max 1 | Optional recipe step image in current project config. |
 | `caption` | Plain text | Visible image caption metadata. |
-| `details` | Plain text | Micro metadata shown below captions. |
+| `imageDetails` | Plain text | Public image details and credit shown with captions and in the viewer. |
 | `optimizedImages` | ImageOptimize | Responsive editorial image source set. |
 | `optimizedThumbnails` | ImageOptimize | Responsive thumbnail source set. |
 
@@ -177,3 +177,5 @@ Uncommitted local Project Config and `modules/recipes/` above runtime `73e495d` 
 Recipe production application, 2026-10-20: runtime `fa04576` applies the Step heading, linked ingredient usage fields/type, optional Overview label and native inline-image authoring configuration. Fresh-process verification found no pending Project Config; existing content was preserved. See [Recipe Content](../components/recipe-content.md#production-release-verification) for renderer checks and limits.
 
 Quantity production update, 2026-10-20, runtime `f47d90c` (implementation `38782f8`): `quantity` and `stepIngredientQuantity` are native single-line Plain Text fields accepting integers, decimals, fractions and mixed numbers with shared server validation and exact arithmetic. Field/layout identities and optional step inheritance remain. See [Quantity Formatting](../components/recipe-content.md#quantity-formatting) for the accepted contract and limits. Production native field settings and no pending Project Config were verified after activation; existing content is unchanged.
+
+Production field-name update, 2026-12-01, runtime `7617e91`: fifteen fields retain their identities and content while adopting clearer names and handles. Recipe rows use `catalogIngredient` / `ingredientOriginalText`; Step uses `stepInstructions`. Times use `recipePrepMinutes`, `recipeActiveMinutes`, `recipeTotalMinutes` and descriptive `recipePrepTimeText`, `recipeCookTimeText`, `recipeTotalTimeText`. Recently added selects `homeRecentAreas`; Button text is `buttonLabel`; asset details use `imageDetails`; map controls use `photoMapPosition` / `photoMapPositionMode`; artwork backgrounds use `workBackgroundColor`. Native staging/production config, retained IDs/layouts and exact protected-content fingerprints were verified. Dated older examples retain their previous handles. Sources: matching Project Config files and PHP/Twig consumers.
