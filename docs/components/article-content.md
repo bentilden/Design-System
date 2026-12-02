@@ -40,6 +40,8 @@ review_status: needs audit
 
 # Article Content
 
+Blockquote punctuation, verified 2026-12-02: runtime `ea15b97` suppresses automatically generated opening and closing quotation marks throughout the site’s prose wrappers. Blockquotes retain their border, spacing and authored punctuation. Phone/desktop checks with and without JavaScript confirm the quote text and layout match the pre-release baseline; only CSS-generated marks disappear. This applies to Content/Commentary/Work Content, legacy Text and applicable recipe/reference prose. No content rewrite is required.
+
 Production confirmation, 2026-12-01: runtime `f4f3683` and frontend `88dda62` deploy the CKEditor Content/Commentary foundation and editor-control follow-up to staging and production. The toolbar groups writing, lists/structure, Image/Video/content insertion, formatting, and code/search/source/fullscreen; fullscreen is last. Drop cap paragraph follows Paragraph, Image has one insertion route, and Video supports uploads or YouTube/Vimeo in full Content contexts. Call to Action and clearer media handles retain native identities. Cheat Sheet Background uses Content (including existing photos); Preview Image remains separate metadata. Both environments passed native migration/source checks and phone/desktop/no-JavaScript browser checks with their own content preserved. This supersedes earlier development-only qualifications for these changes; dated observations keep their original scope. Source: native Project Config, `modules/content/CompositionRelease.php`, shared content/Video templates and frontend Work content flow.
 
 ## Development CKEditor Bodies
