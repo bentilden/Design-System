@@ -66,11 +66,13 @@ bt-control-{{ block.type }}
 
 That means every block type can be targeted for styling, audits, and QA even when most of the visual styling lives inside the block-specific template.
 
+Scoped authoring update, 2026-12-01, runtime `8d893f8`: the Text entry type uses the shared **Rich text** field (`text`) in Story and Work project content. Reference content also reuses this field. Work project content (`workBody`) is an ordered sequence of Text, Work artwork, Work comparison and Work motion; it has no Button or HTML option. The Work menu reads **Add content**. Ordinary Story composition retains Text, Button and HTML. This cleanup changes labels and project boundaries, not the rich-text toolbar or component capabilities.
+
 ## Template Inventory And Authoring Availability
 
 | Block | Template | Authoring availability | Role |
 | --- | --- | --- | --- |
-| Text | `_matrix/text.twig` | Story | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
+| Text | `_matrix/text.twig` | Story and Work project content | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
 | Heading | `_matrix/heading.twig` | Legacy template; no current entry type | Section heading with optional divider. |
 | Callout | `_matrix/callout.twig` | Legacy template; no current entry type | Highlighted editorial aside with optional author-supplied class. |
 | Button | `_matrix/button.twig` | Story | Centered call to action using the shared `bt-button` class. |

@@ -59,7 +59,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `siteSettings` | Shared site description, avatar, signatures, and footer wording. |
 | `homepage` | Curated homepage statement, introduction, and ordered sections. |
 | `homePhotography`, `homeWork`, `homeCooking`, `homeRecent` | Nested homepage sections, at most one of each kind. |
-| `workProject` | Local Work case-study type, with ordered text, artwork and comparison blocks; see the [Work presentation contract](../patterns/areas-of-interest.md#work-portfolio-presentation). |
+| `workProject` | Work case-study type, with ordered text, artwork, comparison and motion blocks; see the [Work presentation contract](../patterns/areas-of-interest.md#work-portfolio-presentation). |
 | `homeFeature` | Selected post and overrides scoped to a homepage placement. |
 | `text`, `button`, `html`, `heading`, `callout` | Nested Matrix block entries. |
 | `ingredient`, `step`, `stepIngredient` | Native recipe rows, steps and linked per-step ingredient usages (local addition, October 20). |
@@ -68,6 +68,7 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 
 | Field | Entry types | Notes |
 | --- | --- | --- |
+| `workBody` | Text, Work artwork, Work comparison, Work motion | Work project only; Project content, with Add content. |
 | `story` | Text, Button, HTML | Main article composition field; configured authoring options are narrower than the available legacy templates. |
 | `gallery` | Gallery | One gallery block for gallery entry type layouts. |
 | `featuredImage` | Featured Image | One featured-image block for featured-image entry type layouts. |
@@ -76,6 +77,8 @@ Use Areas of Interest for broad lanes such as Blog, Cooking, Design, and Places 
 | `cheatSheetSections` | Reference section | Versioned, ordered reference groups; native rich text supports tables, lists and links. |
 | `homeSections` | Homepage section types | Ordered, independently enabled sections on the Homepage single. |
 | `homeFeatures` | Homepage feature | Ordered post placements inside Photography, Work, and Cooking sections. |
+
+Scoped authoring cleanup, 2026-12-01, runtime `8d893f8`: Story, Gallery and Featured Image retain their ordinary content fields and omit Work presentation/organization controls. Work project owns the ordered `workBody`; project selectors require that native type. The shared `text` field displays **Rich text** without changing its handle or editor settings. Work's field displays **Work project content**, with **Project content** in its layout and **Add content** in its insertion menu. See the [Work authoring boundary](../patterns/areas-of-interest.md#work-portfolio-presentation).
 
 ## Homepage Composition
 
