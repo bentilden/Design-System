@@ -136,6 +136,29 @@ Scoped source review, 2026-09-28: the location fields/layouts, category label, a
 
 ## Authoring Standards
 
+Production follow-up, 2026-11-25: runtime `9eb44a1` deploys the accepted model and compact print to staging and production. Twelve existing monthly seasonal articles now use Cheat Sheet with native identities, original URLs/dates, metadata, photos and hidden-from-stream flags retained. The year-round overview remains Featured Image; Air-frying remains an unpublished local draft. Complete RSS supports ordered references without adding hidden monthly posts to the public feed. Both environments passed native configuration/content checks and all-twelve responsive/no-JavaScript/print checks. Earlier local-only statements below are historical checkpoints.
+
+Development follow-up, 2026-12-01, runtime `84c775d`. The **Background** tab uses a single Content editor for text and Captioned image embeds. **Metadata → Preview Image** remains the explicit image for the Food listing and social sharing. Existing Background photos were migrated into the Content editor in local development.
+
+Scoped v1 acceptance, 2026-11-25: local runtime work based on `5a4ad3f`
+adds Cheat Sheet within Posts through `modules/cheatsheets/Schema.php` and generated
+Project Config. Title, summary, subject, tags and preview image reuse existing
+fields. Optional `introduction` precedes `cheatSheetSections`; `story` and
+`featuredImage` provide background. `cheatSheetSources` and `cheatSheetReviewed`
+are optional, and the review date is explicitly authored. Reference sections
+use native titles and the existing table-capable `text` field. Twig reads native
+fields and preserves unsaved section content/order and disabled states. Food is
+the first use; subject selection remains unrestricted. Cheat Sheet dispatch also
+retains the reference format when assigned to Work. See runtime
+`docs/craft-authoring-standards.md` for authoring details. The owner accepted this as v1 locally;
+this is not a claim of deployment. The reference frame uses the recipe nutrition
+label’s Neutral 200 outline, Neutral 50 surface and Neutral 300 rules, with
+charcoal headings. The frame has 16 px rounded corners, a 6 px mobile / 9 px
+desktop border and 12 px mobile / 48 px desktop padding. At 768 px the
+section jump links change from a stack to a wrapping running line. Print hides
+these controls and removes the frame. V1 source: runtime `c638a5b`;
+frontend browser QA: `220b637`. These are local checkpoint commits, not a release.
+
 - Entry type defines shape.
 - Area of Interest defines broad subject identity.
 - Tags define specific subjects, places, tools, people, events, or series.
