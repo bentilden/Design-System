@@ -217,6 +217,8 @@ Scoped viewer-information trial, 2026-10-19 (runtime `b18e67a`, frontend `884e87
 
 Scoped dev addition, 2026-10-20: Recipe Step Instructions (`text2`, exposed as `text`) now reuse native Captioned image placements and the shared renderer/viewer. Multiple images can appear between paragraphs; new inline uploads use `rich-text/recipe-steps/`. The old `image2` relation remains a trailing-image fallback. Recipe/Places eligibility and existing preview-image precedence are unchanged. See [Recipe Content](../components/recipe-content.md#step-anatomy-and-authoring).
 
+Local handle update, 2026-12-01: the same Instructions field is now `stepInstructions` globally and in the Step layout, retaining its identity, content and editor settings. The source change in runtime `13f3a40` is local only. See [Step Anatomy And Authoring](../components/recipe-content.md#step-anatomy-and-authoring) for the current local field contract.
+
 ## Related Pages
 
 - [Craft Structure](craft-structure.md) defines the asset fields and image transforms.

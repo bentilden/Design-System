@@ -104,7 +104,7 @@ Local verification checks all three demos at six widths, layout transitions at e
 
 The introduction-to-inset gap stays 24 px. Print recipe remains a separate action 10 px below, retaining a 44 px minimum target. Missing facts omit their groups and any orphan divider; a fact-free recipe has no inset. The legacy bar/compact variants remain unchanged. Local Chromium checks cover all three demos at 320/375/390/640/768/1440 px, including exact Prep/Active text baselines, centered icons, standalone Print, and no overflow. Unsaved native fixtures additionally cover absent groups, exact hours, larger servings and longer durations. No production release or screen-reader audit is established by these local checks.
 
-Difficulty, verified locally on 2026-11-20 in `templates/_components/recipe-info.twig` above runtime `b35dc76`, joins the compact timing group when present. In other combinations it has a label above a semibold value sized 24 px, or 20 px up to 420 px. The stacked treatment can appear on its own, next to Servings, or alongside a single timing fact. A blank Difficulty leaves no space reserved for it. Local Chromium checks exercised all 32 combinations of Servings, Total time, Prep, Active, and Difficulty at seven widths from 320 to 736 px.
+Difficulty, verified locally on 2026-11-20 in `templates/_components/recipe-info.twig` above runtime `be110a5`, joins the compact timing group when present. In other combinations it has a label above a semibold value sized 24 px, or 20 px up to 420 px. The stacked treatment can appear on its own, next to Servings, or alongside a single timing fact. A blank Difficulty leaves no space reserved for it. Local Chromium checks exercised all 32 combinations of Servings, Total time, Prep, Active, and Difficulty at seven widths from 320 to 736 px.
 
 Difficulty color correction, verified locally on 2026-11-20 above runtime `57a8283`. The stacked Difficulty value uses Neutral 500 at 86% opacity, matching the large serving and timing numerals. It uses semibold at 24 px and bold at 20 px up to 420 px. Compact Difficulty text and its label use Neutral 600. At four widths between 320 and 736 px, Chromium confirmed the color matches and approximately 3.24:1 contrast for the stacked value over the recipe inset.
 
@@ -172,7 +172,7 @@ Chromium geometry checks across the three dev examples at 320/375/390/640/768/14
 
 ## Step Anatomy And Authoring
 
-The deployed Step model retains required instruction text and supports these fields.
+The Step model retains required instruction text and supports these fields. The `stepInstructions` handle below reflects the local rename on 2026-12-01; deployed configurations still use the earlier contextual `text` until release.
 
 | Field | Behavior |
 | --- | --- |
@@ -182,8 +182,10 @@ The deployed Step model retains required instruction text and supports these fie
 | `stepIngredientQuantity` | Optional step amount. A blank value displays the name and any step-specific preparation. |
 | `unit` | Optional unit for the amount in this step. |
 | `ingredientPreparation` | Optional preparation, substitutions, or other wording for this step. |
-| `text` | Existing contextual handle for global CKEditor field `text2`; now supports native Captioned image entries between paragraphs. |
+| `stepInstructions` | Required Instructions rich text, including native Captioned images between paragraphs. Same global and layout handle; formerly global `text2` / contextual `text`. |
 | `image` | Existing contextual handle for global asset field `image2`; retained as a legacy trailing-image fallback. |
+
+Scoped local source update, 2026-12-01, committed in runtime `13f3a40`: the rename retains the existing field/layout UIDs, required Instructions label, editor options and upload path. Page, print, RSS, structured data and Paprika writes use `stepInstructions`. Stored import history keeps its legacy snapshot key for compatibility. No production application is claimed. Sources: `config/project/fields/stepInstructions--227d2928-1450-4b80-a550-35395cf6dbf1.yaml`, Step entry type, recipe templates and `modules/recipes/PaprikaRows.php` in `bentilden.com`.
 
 The shared catalog shipped in runtime `2b2a3a8` on 2026-11-29. Select ingredients directly in either matrix. Recipe Ingredients records each total and its preparation. For divided ingredients, put separately measured amounts on their steps, such as 40 g sugar in the filling and 60 g in the topping. The step wording appears on screen and in print. [Craft model](../content-model/craft-structure.md#recipe-model-update-october-20)
 
