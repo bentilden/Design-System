@@ -11,7 +11,9 @@ source:
   - bentilden.com/config/project/fields/text--446b3f75-5307-4018-a570-55c1023929f8.yaml
   - bentilden.com/config/project/entryTypes/captionedImage--11339bcd-cf2d-4620-b627-1f5c92f9ff46.yaml
   - bentilden.com/config/project/fields/captionedImageAsset--a8b3744c-5b0e-4c7f-b363-6b2d539954ec.yaml
-  - bentilden.com/config/project/fields/hideCredit--2f99d0b5-5f0d-4c66-b93c-4cd29ead6437.yaml
+  - bentilden.com/modules/content/ImagePresentationSchema.php
+  - bentilden.com/modules/content/ImageHasDateConditionRule.php
+  - bentilden.com/scripts/image-presentation-qa.php
   - bentilden.com/templates/_matrix/text.twig
   - bentilden.com/templates/_components/content.twig
   - bentilden.com/modules/content/CompositionSchema.php
@@ -67,15 +69,17 @@ Captioned image inserts one editorial image into [Story Text](matrix-blocks.md#e
 | Control | Meaning |
 | --- | --- |
 | Image | Required single image from Content Images, the existing `photos` volume. |
-| Caption override | Optional plain text. Blank inherits the asset caption. |
-| Hide caption | Deliberately suppresses this placement's caption, including inherited text. |
-| Credit / details override | Optional plain text. Blank inherits asset details. |
-| Hide credit / details | Independently suppresses this placement's credit/details, including inherited text. Default off. |
-| Hide date taken | Suppresses this placement's date in the article, viewer and feed without changing the asset. Default off. |
-| Override alternative text | Uses placement text instead of shared asset alternative text. Default off. |
-| Alternative text override | Used only with the override on. An explicitly empty value keeps decorative alternative text empty; use it only when nearby text already conveys the image's meaning. |
+| Size | Small, Text width, Wide or Page width in Content/Work Content. Commentary and recipe steps retain Text width. |
+| Caption | Asset caption / Custom / None. |
+| Custom caption | Plain text, shown only with Custom. Hidden text is retained when switching modes. |
+| Credit / details | Asset credit/details / Custom / None, independently of Caption. Custom is available even when the asset has no credit. |
+| Custom credit / details | Plain text, shown only with Custom; hidden values are retained. |
+| Decorative image | Intentionally uses empty alt text. Default off, inheriting the asset's alternative text. |
+| Hide date taken | Shown only when the selected asset has a resolved date. Suppresses it in article, viewer and feed; default off. |
 
-Editor cards derive their title and thumbnail from the asset. The image picker and uploads use the owning entry’s Content Images folder. Native asset Alternative Text is the default accessibility source, with the existing asset-title/file-name fallback. An enabled placement override replaces that text, including a deliberately empty value, consistently in the article, viewer and RSS. Alt text never becomes a visible caption. [Entry image folders](../content-model/assets-media.md#upload-paths)
+Scoped implementation, 2026-12-02: runtime `4751402` on dev; production `9b1d920` / `20261202164717`. Eight active fields replace the previous nine-control layout, with four–six normally visible and custom text inputs appearing on demand. Native Craft conditions provide the visibility; a related-asset condition uses the same date resolver as the article and viewer. Existing caption, credit, decorative-alt and date choices are explicitly mapped without editing shared assets. Production is active with native configuration fully applied, preserved placement values and 144 identical old/new article/feed rendering comparisons. A read-only authenticated image-form inspection confirms the deployed controls. Native transactional tests cover mode changes, hidden-text retention, save/reopen, decorative alt and asset-date conditions; an authenticated dev browser mode-switch test was unavailable. Twelve production browser cases pass at phone/desktop sizes with/without JavaScript, including loaded images, alt consistency and viewer behavior.
+
+Editor cards derive their title and thumbnail from the asset. The image picker and uploads use the owning entry’s Content Images folder. Native asset Alternative Text is the default accessibility source, with the existing asset-title/file-name fallback. Decorative image replaces that text with an intentionally empty value consistently in the article, viewer and RSS; otherwise edit descriptive alt text on the shared asset. Alt text never becomes a visible caption. [Entry image folders](../content-model/assets-media.md#upload-paths)
 
 Caption and credit are placement metadata: editing them does not alter the asset or another use of it. Caption, credit and date visibility controls work independently in article, viewer, and RSS output. Hiding both text fields retains Date taken independently when available unless Hide date taken is also enabled; `figcaption` is omitted only when caption, date and details are all absent. The image and native alt text remain. Shared asset edits still affect every use. There are no placement crop, alignment, arbitrary width, or location controls.
 
@@ -87,7 +91,7 @@ Images use the shared responsive-image component, native dimensions, eager/prior
 
 An ordinary image link opens the shared viewer with the resolved placement caption/credit, source fallback, and explicit parent-page title/URL and listing context. Native entry rendering can walk the owner chain when the page was not supplied; a nested Text block is not treated as the public Post. Image links remain usable without JavaScript and on modified clicks.
 
-RSS uses the same wrapper-preserving process with feed typography, absolute image URLs, and escaped figure/caption HTML, without Alpine controls or editor-card titles. Caption/credit/date visibility, placement alternative text and blank-inheritance rules match article output.
+RSS uses the same wrapper-preserving process with feed typography, absolute image URLs, and escaped figure/caption HTML, without Alpine controls or editor-card titles. Caption/credit source modes, date visibility and decorative alternative text match article output. A blank Custom value outputs no text; Asset explicitly inherits metadata.
 
 RSS production review, 2026-11-25: runtime `1a7650e` preserves these placement rules while selecting existing full-proportion public display variants for feed images. Static full-content rendering now covers dedicated photos, complete gallery sequences, recipe methods and reference content as well as embedded Captioned images. Missing native Asset transform references preserve their stored public fallback URL. Isolated checks, offline RSS validation and static desktop/phone previews passed. Staging release `20261125161355` also passed native/HTTP/image/content-preservation checks; the owner subsequently reported successful reader testing and approved production release `20261125165452`, which passed native/public HTTP/image/identity/preservation checks. The 24-hour observation remains pending.
 
