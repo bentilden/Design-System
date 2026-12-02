@@ -16,6 +16,8 @@ source:
   - bentilden.com-css/scripts/qa-topic-layouts-browser.mjs
   - bentilden.com/templates/_components/entry-preview-image.twig
   - bentilden.com/templates/_matrix/text.twig
+  - bentilden.com/templates/_components/content.twig
+  - bentilden.com-css/src/work-content-flow.js
   - bentilden.com/templates/_components/text-content.twig
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
@@ -37,6 +39,12 @@ review_status: needs audit
 ---
 
 # Article Content
+
+## Development CKEditor Bodies
+
+Scoped development implementation, 2026-12-01, runtime `210528a` and frontend `278a1e0`: narrative paragraphs/headings/lists/tables are authored directly in CKEditor Content, with native embedded entries in reading order. Story, Work, Recipe Overview and Cheat Sheet Background support Gallery embeds and [Captioned image sizes](captioned-image.md#development-content-profiles). Both standard and Work editors display **Content**. Gallery/Featured Image use **Commentary**, keeping their defining primary-media layouts and current illustration width. Structured recipe/reference fields and About retain their existing roles.
+
+The document renderer preserves complete authored HTML wrappers across entry chunks. Prose keeps its reading measure while enhanced media can use the page container. Work uses Alpine to hide complete prose branches while leaving embedded media visible, including media within lists and quotations; ordinary reading remains available without JavaScript. Feed output follows document order; Recipe/Cheat Sheet print keeps its existing text-focused presentation and omits media components. Styling uses inline Tailwind utilities. This is verified development behavior, not a staging/production release claim.
 
 Local update, 2026-10-18: the approved topic header replaces the previously retained filled category artwork with the CMS-selected [Lucide identity](icons.md). This implementation is uncommitted above runtime `0221ddc` and frontend `f2ff4d5`; it has not been deployed.
 
