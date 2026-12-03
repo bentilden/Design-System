@@ -112,12 +112,15 @@ Dev refinement, 2026-12-03, at runtime `7519f02` / frontend `dd01240`: the toolb
 
 The legend is Neutral 900, one step darker than the Neutral 800 map/header, with subtle one-pixel Neutral 800 rules between items. Native disclosures open/close with a 200ms height/opacity transition and matching chevron motion. Rapid reversals settle correctly; reduced motion skips animation. Closing content is inert and restores focus to its summary when necessary. Native no-JavaScript disclosure behavior remains, and unavailable-map/no-JavaScript legends span the component width.
 
-Photo actions/counts and stack controls sit directly beneath the map canvas, before the legend in stacked layouts. The count reads “N photos in view” / “1 photo in view.” Provider attribution is outside the painted component: full-width, left-aligned to its edge and separated by a fixed 6px top margin. Light-background credit text uses Neutral 600 with Neutral 950 hover and Neutral 700 focus styling. Compact 11/16px credit typography is unchanged. These rules supersede the earlier symmetric-12px toolbar observation. No content/schema or staging/production change.
+Photo actions/counts and stack controls sit directly beneath the map canvas, before the legend in stacked layouts. View photos has a trailing decorative 14px Expand icon using the shared 1.5 stroke. The count reads “N photos in view” / “1 photo in view.” Provider attribution is outside the painted component: full-width, left-aligned to its edge and separated by a fixed 6px top margin. Light-background credit text uses Neutral 600 with Neutral 950 hover and Neutral 700 focus styling. Compact 11/16px credit typography is unchanged. These rules supersede the earlier symmetric-12px toolbar observation. No content/schema or staging/production change.
 
 Verification: 446 context checks, 256 original-fixture checks, 24 disclosure/keyboard/motion/credit-toggle checks, four geometry/cartography unit checks, four optical scenarios and full build/font/local runtime checks pass. Final real-provider wide/narrow/expanded captures were inspected. Broader browser/accessibility review remains open.
 
 
 External-credit/photo-action follow-up, 2026-12-03: runtime `af2e4cb` / frontend `d9f1812` supersedes the shared-footer arrangement. Credits are outside the named map surface, while photo actions remain beneath its canvas. All 27 layout scenarios verify placement, credit gap/left edge and footer width (645 context checks). Existing legend 24/original-fixture 256, plural/singular copy, build/font/local runtime checks pass; wide/stacked captures were inspected. Dev only; broader browser/accessibility review remains open.
+
+Expand affordance, 2026-12-03: runtime `b091841` implements the owner-selected icon while retaining the button’s accessible name and existing lightbox/focus behavior. Checks at 320/390/1440px plus full build/font/local runtime QA pass; the phone rendering was inspected. Photo-toggle height stabilization remains discussion only and is not part of this change.
+
 
 ## Article Shell
 
