@@ -21,6 +21,12 @@ source:
   - bentilden.com/templates/_components/text-content.twig
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
+  - bentilden.com/modules/content/EditorialSchema.php
+  - bentilden.com/modules/content/Editorial.php
+  - bentilden.com/templates/_components/callout.twig
+  - bentilden.com/templates/_components/resource.twig
+  - bentilden.com/templates/_components/content-map.twig
+  - bentilden.com-css/src/content-map.js
   - bentilden.com/templates/svg/photography.twig
   - bentilden.com/templates/svg/cooking.twig
   - bentilden.com/templates/_matrix/featuredImageMedia.twig
@@ -63,6 +69,34 @@ Development editor follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`
 Local update, 2026-10-18: the approved topic header replaces the previously retained filled category artwork with the CMS-selected [Lucide identity](icons.md). This implementation is uncommitted above runtime `0221ddc` and frontend `f2ff4d5`; it has not been deployed.
 
 Article content is the central pattern for the site. It brings together Area of Interest icons, display titles, metadata, prose, media, and galleries.
+
+## Editorial Components
+
+Released and reviewed on 2026-12-03: Callout, Resource and Map are native CKEditor embeds in Content, Work Content and Commentary. Existing Gallery/Featured Image media composition, image-size restrictions and the separate roles of short recipe/reference fields are retained. This production release supersedes the earlier development-only status.
+
+| Component | Authoring | Reader treatment |
+| --- | --- | --- |
+| Callout | Note/Tip, optional `componentHeading`, bounded `calloutText` with emphasis, links and lists. No media or recursive embeds. | Border-free Neutral 200 inset, 20/24px padding, 12px label, 18px heading and 16/26px body. |
+| Resource | Native `resourceLink` to a Post, website or Asset, optional Label title override; `resourceSummarySource` selects Source/Custom/None and reveals `resourceSummary` only for Custom. | Editorial reference in the prose column: quiet Neutral 300 rules, contextual label, Standard 20/27.5px title and 16/26px summary with a 4px gap. |
+| Map | Optional `componentHeading`/`mapIntroduction`; ordered `mapPlaces` entries relate `mapLocation` to local `mapPlaceNote`. Shared Locations own `locationPosition` and optional `locationWebsite`. | Square-edged Neutral 800 map/header and padded Neutral 900 legend; restrained grayscale geography, lettered pins and one place index. Container queries place the legend beside a wide map and beneath a narrow one. |
+
+Maps can use Content's wider measure while staying inside a Commentary column. Resource follows the available prose width. Recipe Overview's ordinary prose overrides exclude editorial embeds. Work Hide text hides Callout/Resource and map commentary while retaining the map, place names and controls. Feed and relevant Recipe/Cheat Sheet print output use semantic text, full place lists and ordinary links. Missing/disabled Resource destinations and maps with no available places omit their component gap; clearing a Resource Label override restores its source title.
+
+### Map Controls And Photo Layer
+
+The joined toolbar above the map contains Photos, zoom out/in and Reset map, with consistent 44px targets. Photos is an icon-and-label pressed button. The toolbar has a 12px gap from an introduction's line box and 16px to the map, balancing visible text leading; headerless top inset remains 20/24px. The wide legend starts at the map's top edge. Letter circles are A, B, C… in authored order, distinct from numeric photo counts. Nearby place targets separate with small geographic leaders. Opening an offscreen legend place pans it into view without changing zoom; closing a row leaves the camera alone.
+
+The legend uses Neutral 900, 12px top padding, subtle one-pixel Neutral 800 dividers and pointer cursors on actionable summaries. Notes and chevrons transition over 200ms; reduced motion skips the animation. Rapid reversals settle cleanly, and closing content becomes inert with focus returned to its summary when needed. Open map is a secondary Neutral 400 link with a muted thin underline and trailing external-link icon. Native lists/links remain readable without JavaScript or when the provider is unavailable.
+
+Each Map's Area photos option offers Do not show, Show on demand or Show by default. Photos add to the curated places rather than replacing them. The layer follows the current visible area and uses the same thumbnail/stack presentation and shared lightbox as Places. Stack clicks plan a useful zoom while retaining every selected photo coordinate and its visible control. Constrained collections retain their full extent and counted stacks; the existing card expansion remains available at the actual maximum zoom.
+
+View photos opens the shared lightbox and restores focus on close. It has a decorative 14px Expand icon and shares a line with “N photos in view” / “1 photo in view,” separated by one em. The line overlays the bottom of a fixed map frame: 330/442px clear map height plus a permanent 60px footer allowance below a 360px component width, otherwise 44px. Hiding photos reveals geography in that extra space without changing frame height or camera position. Author-disabled photos retain the original clear height. Loading/results/empty/error/retry share the fixed row; terminal-zoom stack controls overlay above it. Framing, selected-place reveal and photo-count bounds respect the covered area.
+
+Footer and thumbnail visibility use an opacity-only 200ms ease-out fade, skipped for reduced motion. Departing controls become inert immediately and are removed after the fade. A recent successful result can reappear immediately for an identical viewport, while a fresh no-store request revalidates it; identical responses preserve thumbnail nodes. Reuse is limited to 60 seconds, and the lightbox action waits for fresh data. First-use, moved and expired viewports load normally; demand mode does not prefetch.
+
+Provider attribution is outside the painted component, full-width, flush left and separated by a fixed 6px gap. It retains compact 11/16px wrapping, Neutral 600 text, Neutral 950 hover and Neutral 700 focus styling.
+
+Scoped verification: production runtime `7ed15c4`, staging `5c6ffca`, frontend source `786c466`. Sources include the listed editorial schema/validation/Twig files and `src/{content-map,content-map-photos,map-disclosure,photo-map-marker,places-stacks}.js`. Native editor/save/reopen/validation/Live Preview/feed/print checks pass in an isolated rehearsal. Deployed source, schema and content-preservation checks pass on each environment. Phone and desktop browser checks exercise unsaved native components, actual public photo data, the lightbox, legend and fixed-height behavior; build/font and deployed release checks also pass. Existing content is unchanged. Chromium coverage does not establish a full cross-browser or assistive-technology audit.
 
 ## Article Shell
 
