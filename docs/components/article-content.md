@@ -94,6 +94,9 @@ Work Hide text hides Callout/Resource and map commentary, retaining the map, pla
 
 Verification: 93 native form/save/reopen/validation/Live Preview/fallback checks with transactional cleanup; 23 Chromium layout/interaction/fallback scenarios, including two real-provider map checks at 320/1440px; four geometry/cartography unit tests. Existing runtime/RSS/foundation checks, six-route browser/font QA and 14 Work view tests pass. This scoped verification does not establish a full assistive-technology or cross-browser audit.
 
+
+Opt-in development trial, 2026-12-03: `?photoMarkers=geographic` on a dev embedded-map page compares geographic navigation with the existing thumbnail-stack presentation. Distributed groups fit their complete geographic extent, then render compact points/counts. Shared-coordinate collections offer a preview and explicit View photos action rather than paginated cards or further zoom. Short leaders retain geographic anchors when a photo mark sits beside a curated pin. Reset returns to the overview. The unflagged version and main Places map are unchanged. This is awaiting owner review, not approved guidance or a staging/production release. Source: frontend `src/geographic-photo-markers.js` and runtime `_components/content-map.twig`; verified at frontend `92ed8fe` / runtime `52b08b7` with 81 trial checks at four widths, 256 unflagged fixture checks, full build/font/runtime QA and inspected real-provider captures. This is Chromium coverage; broader accessibility/browser review remains open.
+
 ## Article Shell
 
 ```twig
