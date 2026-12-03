@@ -78,13 +78,15 @@ Scoped authoring update, 2026-12-01, runtime `8d893f8`: the Text entry type uses
 | --- | --- | --- | --- |
 | Text | `_matrix/text.twig` | Story and Work project content | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
 | Heading | `_matrix/heading.twig` | Legacy template; no current entry type | Section heading with optional divider. |
-| Callout | `_matrix/callout.twig` | Legacy template; no current entry type | Highlighted editorial aside with optional author-supplied class. |
+| Callout | `_matrix/callout.twig` | Legacy Matrix renderer; separate CKEditor Callout now exists on dev | Earlier aside with optional author-supplied class. The new bounded component uses `_components/callout.twig`. |
 | Call to Action | `_matrix/callToAction.twig` | Retained Story; Content/Commentary embeds | Centered call to action using the shared `bt-button` class. |
 | HTML | `_matrix/html.twig` | Story | Raw HTML escape hatch. Use sparingly. |
 | Featured Image | `_matrix/featuredImageMedia.twig` | Separate Featured Image field | Single editorial image with caption, details, and the shared photo viewer. |
 | Gallery | `_matrix/imageGallery.twig` | Separate Gallery field | Multi-image or inline gallery with responsive optimized images and the shared photo viewer. |
 
-Scoped source observation, 2026-10-03: website `5871297`, `config/project/fields/story--82df7a16-b54f-44fd-a55c-53b1b578e478.yaml`, and `config/project/entryTypes` confirm that Story enables Text, Button, and HTML only. Heading and Callout have template files but no corresponding current entry-type YAML. Template presence alone does not establish an available authoring option. The inspected configuration and templates were committed; the checkout contained unrelated changes. No rendered check was performed for this observation.
+Development update, 2026-12-02: the new [editorial components](article-content.md#editorial-components-on-development) add a native CKEditor Callout, Resource and Map. The Map's internal Map place collection is bounded structured data, not a return to Matrix page composition. The retained Matrix Callout renderer above is separate and remains unused by the new component. Production availability is unchanged.
+
+Scoped source observation, 2026-10-03: website `5871297`, `config/project/fields/story--82df7a16-b54f-44fd-a55c-53b1b578e478.yaml`, and `config/project/entryTypes` confirm that Story enables Text, Button, and HTML only. Heading and Callout had template files but no corresponding entry-type YAML at that observation. Template presence alone does not establish an available authoring option. The inspected configuration and templates were committed; the checkout contained unrelated changes. No rendered check was performed for this observation.
 
 Scoped update, 2026-09-28: both block names remain supported. The `featuredImage2.twig` and `gallery2.twig` templates now extend their corresponding shared `featuredImage.twig` and `gallery.twig` implementations. Source inspected in website `fcfbf500678f6c156155234846eac75e3c1bb232`; this consolidates identical presentation without changing the content model. Production verification is recorded with the viewer. All use the [shared viewer](galleries.md#unified-photo-viewer).
 

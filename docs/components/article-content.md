@@ -21,6 +21,12 @@ source:
   - bentilden.com/templates/_components/text-content.twig
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
+  - bentilden.com/modules/content/EditorialSchema.php
+  - bentilden.com/modules/content/Editorial.php
+  - bentilden.com/templates/_components/callout.twig
+  - bentilden.com/templates/_components/resource.twig
+  - bentilden.com/templates/_components/content-map.twig
+  - bentilden.com-css/src/content-map.js
   - bentilden.com/templates/svg/photography.twig
   - bentilden.com/templates/svg/cooking.twig
   - bentilden.com/templates/_matrix/featuredImageMedia.twig
@@ -63,6 +69,24 @@ Development editor follow-up, 2026-12-01, runtime `9f892a8` / frontend `a50a198`
 Local update, 2026-10-18: the approved topic header replaces the previously retained filled category artwork with the CMS-selected [Lucide identity](icons.md). This implementation is uncommitted above runtime `0221ddc` and frontend `f2ff4d5`; it has not been deployed.
 
 Article content is the central pattern for the site. It brings together Area of Interest icons, display titles, metadata, prose, media, and galleries.
+
+## Editorial Components On Development
+
+Implemented and checked on dev, 2026-12-02 (runtime `3a590df`, frontend `e4c5542`): Callout, Resource and Map are native CKEditor embeds in Content, Work Content and Commentary. This is development behavior; staging and production have not received these components. Entry-type names/icons and all existing image/Gallery restrictions remain native editor configuration. Short recipe/reference fields retain their separate roles.
+
+| Component | Authoring | Reader treatment |
+| --- | --- | --- |
+| Callout | Note/Tip, optional `componentHeading`, bounded `calloutText` supporting emphasis, links and lists. No media or recursive embeds. | Border-free Neutral 200 inset, 20/24px padding, 12px label, 18px heading and 16/26px body. |
+| Resource | Native `resourceLink` to a Post, website or Asset, with optional Label title override; `resourceSummarySource` selects Source/Custom/None and reveals `resourceSummary` only for Custom. | Editorial reference in the prose column: quiet Neutral 300 rules, a small contextual label, Standard 20/27.5px title and 16/26px summary with 4px gap. No decorative icon or separate action button. |
+| Map | Optional `componentHeading`/`mapIntroduction`; `mapPlaces` holds ordered Map place entries, each relating `mapLocation` to local `mapPlaceNote`. Shared Locations own `locationPosition` and optional `locationWebsite`. | Square-edged Neutral 800 accent, restrained grayscale cartography, numbered pins and one index. Notes open beneath the selected name. The map and index sit beside one another when the component has enough room, stacking otherwise. Provider attribution is left-aligned. |
+
+Map and Resource use container queries so side-column Commentary stacks correctly on wide screens. Maps can use the wider Content measure while staying within Commentary's existing column. Native Gallery/Featured Image media composition is unchanged. Recipe Overview's prose overrides exclude these editorial embeds so their type roles/spacing remain consistent.
+
+Map loads the existing MapLibre/OpenFreeMap integration near the viewport. Selection retains the area overview. Nearby targets separate with small geographic leaders when necessary. Keyboard controls retain focus, and a readable native place list/links remain available without JavaScript or if the map provider fails. Names, coordinates and website belong to the shared Location; notes belong to this map. Place references do not rewrite photograph GPS or create photo-viewer records.
+
+Work Hide text hides Callout/Resource and map commentary, retaining the map, place names and essential controls. Feeds and relevant Recipe/Cheat Sheet print output use plain semantic content, complete place lists and links. Disabled/deleted Resource destinations and maps with no available locations omit their component gap. Source-title inheritance resumes when the native Label override is cleared.
+
+Verification: 93 native form/save/reopen/validation/Live Preview/fallback checks with transactional cleanup; 23 Chromium layout/interaction/fallback scenarios, including two real-provider map checks at 320/1440px; four geometry/cartography unit tests. Existing runtime/RSS/foundation checks, six-route browser/font QA and 14 Work view tests pass. This scoped verification does not establish a full assistive-technology or cross-browser audit.
 
 ## Article Shell
 
