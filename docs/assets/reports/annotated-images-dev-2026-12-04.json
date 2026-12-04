@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-04",
+  "environment": "dev",
+  "runtime": "fc53ec4",
+  "frontend": "ba0120c",
+  "passed": 13,
+  "reports": [
+    {
+      "layout": "story",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "work",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "gallery",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "featured",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "recipe",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "cheatSheet",
+      "width": 390,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "story",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "work",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "gallery",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "featured",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "recipe",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "layout": "cheatSheet",
+      "width": 1440,
+      "figures": 4,
+      "fullComposition": true,
+      "edgeTargets": true,
+      "keyboard": true
+    },
+    {
+      "noJavaScript": "Image, all notes and native keyboard anchor navigation work"
+    }
+  ],
+  "errors": []
+}
