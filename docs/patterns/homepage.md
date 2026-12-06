@@ -83,6 +83,8 @@ Mobile follows the authored section order. Pairing never moves sections past int
 
 ## Typography And Interaction
 
+Production update, 2026-11-25: runtime `f06de0f` includes the Recently Added arrow placement from `2d96069`, superseding its local-only status below. The full-row native links and title-adjacent arrows passed protected staging component checks and live production checks at 320/390/768/1440 px. Staging's component was rendered from an unsaved native fixture because its authored homepage has no Recent section; production uses its actual homepage.
+
 Deployed follow-up, 2026-11-24, runtime `c3b955d` included in combined release `417ae70`: use the shared [preview title/summary sets](../foundations/typography.md#preview-title-and-summary-sets). Work leads and ordinary cards use Standard; compact Work rows and secondary Food links use Compact; equal Food cards use Standard; the lead feature/list Food item uses Featured. Photography with a description uses Compact, while title-only mosaic captions keep their existing small responsive role. Native field overrides, omission rules, layout selection and links remain unchanged.
 
 
@@ -93,6 +95,8 @@ Scoped production update, 2026-10-20: Inter is now the deployed default. The sta
 Scoped evidence: runtime `cf236e0` updates `templates/_home/preview.twig` and `templates/_home/heading.twig`, with generated CSS; frontend `8776744` includes the updated homepage browser checks. The existing faces are declared in `bentilden.com-css/src/elements/type.css`. Local and production browser checks at 390/768/1024/1440 px verified the final typography without horizontal overflow, and production deployment matches the committed template and CSS files. The desktop header was visually reviewed, and all 98 production homepage browser checks passed, including navigation without JavaScript. This is a partial typography review; the page-wide review date remains unchanged.
 
 Keep links native, with visible keyboard focus. The first keyboard link skips to homepage content. Browse links have a 44 px minimum height. Underlines belong to text-only spans so arrows remain plain; decorative arrows are hidden from assistive technology. New-tab destinations announce that behavior. The page content and destinations remain available without JavaScript.
+
+Local Recently Added refinement, 2026-11-25, committed in runtime `2d96069`: each row's decorative arrow sits beside its post title with an 8 px gap. The native anchor keeps the entire row clickable, optional dates keep their alignment, and hover underlines remain on title text only. The mobile archive link retains its position after the list. Sixteen local Chromium scenes at 320/390/768/1440 px covered authored, short and wrapped titles plus a browser-only no-date variant; measured gaps were 8 px, rows retained full-width hit areas, and keyboard focus and text-only hover underlines passed with no page errors or icon overflow. Desktop and mobile screenshots were visually reviewed. The isolated committed stylesheet also passed a focused check of all sixteen authored rows across those widths. This refinement has not been pushed or deployed by this task; browser-only fixtures were not saved as content.
 
 Deployed update, 2026-11-26, runtime `b61c3fd`: homepage browse and explore links use a **4 px** label-to-arrow gap. The full-width Explore cheat sheets link keeps its native hit area while the arrow sits beside its label. See [Directional arrows in links](../components/icons.md#directional-arrows-in-links).
 

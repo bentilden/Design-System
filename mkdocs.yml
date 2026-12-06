@@ -63,6 +63,7 @@ nav:
       - Navigation: components/navigation.md
       - Icons: components/icons.md
       - Article Content: components/article-content.md
+      - Tables: components/tables.md
       - Matrix Blocks: components/matrix-blocks.md
       - Captioned Image: components/captioned-image.md
       - Galleries: components/galleries.md
@@ -75,6 +76,7 @@ nav:
       - Photography: patterns/photography.md
       - Places: patterns/places.md
       - Stream Pages: patterns/stream-pages.md
+      - Scroll Separation: patterns/scroll-separation.md
   - Content Model:
       - content-model/index.md
       - Craft Structure: content-model/craft-structure.md

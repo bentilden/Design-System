@@ -39,6 +39,7 @@ Scoped contrast inventory, 2026-09-28: uncommitted frontend changes above `f3f70
 | --- | --- | --- |
 | Global layout | `_layout.twig` | Loads SEO, compiled CSS, bundled JavaScript, the shared sticky header, growing main-content container, and footer. The compact-header update removes the old main top offset. |
 | Global navigation | `_components/global-header.twig`, `global-header-nav-primary.twig`, `global-header-nav-mobile.twig` | Shared CMS links, stable desktop header, and Personal Index mobile modal with inline no-JavaScript fallback. |
+| Scroll Separation | `_components/scroll-separation.twig`, `src/scroll-separation.js` | Opt-in sticky segmented navigation cover, divider and conditional contour shadow; local shared extraction on October 21. See [Scroll Separation](../patterns/scroll-separation.md). |
 | Entry resolver | `_entry-content.twig` | Chooses `_entry-content/{entry.type}/{section}`, then `_entry-content/{entry.type}/default`, then `_entry-content/default`. |
 | Matrix resolver | `_matrix.twig` | Chooses `_matrix/{block.type}`, then `_matrix/default`. |
 | Stream pages | `index.twig`, `category.twig` | Paginated entry loops using `_entry-content`. |
@@ -46,7 +47,7 @@ Scoped contrast inventory, 2026-09-28: uncommitted frontend changes above `f3f70
 | Entry preview image | `_components/entry-preview-image.twig` | Preview image fallback chain for listings. |
 | Featured image layout | `_entry-content/featuredImage/default.twig` | Dynamically composes image/text widths based on orientation and alignment. |
 | Gallery layout | `_entry-content/gallery/default.twig` | Dynamically composes gallery/text widths based on alignment and gallery style. |
-| Recipe branch | `_entry-content/recipe/*.twig`, `_entry/recipe/*.twig` | Production unified recipe sections, teaser and legacy-route adapters; shared segmented control, inline Tailwind and Alpine (`src/recipe.js`), October 20. |
+| Recipe branch | `_entry-content/recipe/*.twig`, `_entry/recipe/*.twig` | Locally unified recipe sections, teaser and legacy-route adapters; shared segmented control, inline Tailwind and Alpine (`src/recipe.js`), October 20. |
 | Contact | `contact.twig` | Form-specific layout with labels, error wiring, honeypot, and reCAPTCHA. |
 
 Scoped header review, 2026-09-28: the shared wrapper and responsive templates above were inspected in uncommitted website changes above `b1cf61e`. Behavior uses Alpine directives and styling uses inline Tailwind utilities. See [Navigation](../components/navigation.md#review-evidence) for sources and verification limits.
@@ -70,6 +71,10 @@ These hooks should be considered part of the current documentation backlog:
 | `bt-nav-menu`, `bt-nav-bigLink`, `bt-icon` | Navigation support hooks. |
 | `bt-recipe-*`, `bt-infoBar`, `bt-servings`, `bt-times` | Recipe detail hooks. |
 | `bt-cell-*`, `bt-table-ingredients`, `bt-control-nutritionInformation__table` | Recipe table hooks. |
+
+Scoped table inventory, 2026-10-21: the preceding recipe-table class family is legacy evidence. Current segmented recipe tables are semantic markup with inline Tailwind styling in `_entry-content/recipe/page.twig`, identified by `data-ingredient-table`, `data-step-ingredient-table`, `data-nutrition-table` and the Overview wrapper. [Tables](../components/tables.md) records the current roles and inspected runtime `8d5eb6b`; this does not establish that all legacy selectors are unused elsewhere.
+
+Article adoption follow-up, 2026-10-21, committed locally in runtime `4f5f7fb`: `_matrix/text.twig` now owns Editorial styling for ordinary article and recipe Overview rich text, marked `data-editorial-tables`. `_entry-content/recipe/page.twig` retains specialized Measurement/Reference/Nutrition styling. The native scroll template/controller remains `_components/story-table.twig` / frontend `src/story-tables.js`.
 
 ## Craft Content Model
 

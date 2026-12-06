@@ -19,7 +19,7 @@ This page captures decisions carried forward from the June 2026 audit that shoul
 
 ## Current Questions
 
-- Which patterns should remain intentionally personal/editorial, and which should become reusable system components?
+- Which patterns should remain intentionally personal/editorial, and which should become reusable system components? Scoped decision, 2026-10-21: [Scroll Separation](../patterns/scroll-separation.md) is approved for opt-in reuse through a shared wrapper and observer, with Recipes as the first caller. The broader question remains open for other patterns.
 - How should dev, staging, and prod examples be labeled when content differs but templates match?
 - What is the desired accessibility bar for [lightbox galleries](../components/galleries.md)? The mobile-navigation direction is resolved below; its implementation still needs the [accessibility review bar](../accessibility/index.md#review-bar).
 - Should the design system document v1 and v2 [matrix blocks](../components/matrix-blocks.md) separately, or declare v1 blocks deprecated?
@@ -27,7 +27,7 @@ This page captures decisions carried forward from the June 2026 audit that shoul
 - Should image alt text be required before publish, or handled as a [content QA](../operations/content-qa.md) warning?
 - Should the [standalone image route](../content-model/assets-media.md#standalone-image-route) restrict assets to Photos and enforce post-asset relations after legacy asset cleanup? A partial source check on 2026-09-25 confirmed neither constraint in the inspected lookup.
 - Should malformed gallery markup be fixed before the gallery pattern can move from `observed` to `approved`?
-- Resolved in production, 2026-10-20: [recipe nutrition](../components/recipe-content.md#nutrition) now uses an ordinary section in the unified recipe interface. Production schema and unsaved native rendering are verified; cross-browser and screen-reader review remains open.
+- Locally resolved, 2026-10-20: [recipe nutrition](../components/recipe-content.md#nutrition) now uses an ordinary section in the unified recipe interface. Cross-browser and screen-reader review remains open; this does not establish a production release.
 
 ## Resolved Navigation Direction
 

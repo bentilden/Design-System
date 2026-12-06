@@ -70,19 +70,23 @@ bt-control-{{ block.type }}
 
 That means every block type can be targeted for styling, audits, and QA even when most of the visual styling lives inside the block-specific template.
 
+Scoped authoring update, 2026-12-01, runtime `8d893f8`: the Text entry type uses the shared **Rich text** field (`text`) in Story and Work project content. Reference content also reuses this field. Work project content (`workBody`) is an ordered sequence of Text, Work artwork, Work comparison and Work motion; it has no Button or HTML option. The Work menu reads **Add content**. Ordinary Story composition retains Text, Button and HTML. This cleanup changes labels and project boundaries, not the rich-text toolbar or component capabilities.
+
 ## Template Inventory And Authoring Availability
 
 | Block | Template | Authoring availability | Role |
 | --- | --- | --- | --- |
-| Text | `_matrix/text.twig` | Story | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
+| Text | `_matrix/text.twig` | Story and Work project content | Main prose with `bt-text` and Tailwind typography; Captioned image inserts render within the text flow. |
 | Heading | `_matrix/heading.twig` | Legacy template; no current entry type | Section heading with optional divider. |
-| Callout | `_matrix/callout.twig` | Legacy template; no current entry type | Highlighted editorial aside with optional author-supplied class. |
+| Callout | `_matrix/callout.twig` | Legacy Matrix renderer; separate CKEditor Callout now exists on dev | Earlier aside with optional author-supplied class. The new bounded component uses `_components/callout.twig`. |
 | Call to Action | `_matrix/callToAction.twig` | Retained Story; Content/Commentary embeds | Centered call to action using the shared `bt-button` class. |
 | HTML | `_matrix/html.twig` | Story | Raw HTML escape hatch. Use sparingly. |
 | Featured Image | `_matrix/featuredImageMedia.twig` | Separate Featured Image field | Single editorial image with caption, details, and the shared photo viewer. |
 | Gallery | `_matrix/imageGallery.twig` | Separate Gallery field | Multi-image or inline gallery with responsive optimized images and the shared photo viewer. |
 
-Scoped source observation, 2026-10-03: website `5871297`, `config/project/fields/story--82df7a16-b54f-44fd-a55c-53b1b578e478.yaml`, and `config/project/entryTypes` confirm that Story enables Text, Button, and HTML only. Heading and Callout have template files but no corresponding current entry-type YAML. Template presence alone does not establish an available authoring option. The inspected configuration and templates were committed; the checkout contained unrelated changes. No rendered check was performed for this observation.
+Release update, 2026-12-03: the new [editorial components](article-content.md#editorial-components) provide native CKEditor Callout, Resource and Map embeds. The Map's internal Map place collection is bounded structured data, not a return to Matrix page composition. The retained Matrix Callout renderer above is separate and remains unused by the new component. These components are available in production; see the linked release verification.
+
+Scoped source observation, 2026-10-03: website `5871297`, `config/project/fields/story--82df7a16-b54f-44fd-a55c-53b1b578e478.yaml`, and `config/project/entryTypes` confirm that Story enables Text, Button, and HTML only. Heading and Callout had template files but no corresponding entry-type YAML at that observation. Template presence alone does not establish an available authoring option. The inspected configuration and templates were committed; the checkout contained unrelated changes. No rendered check was performed for this observation.
 
 Scoped update, 2026-09-28: both block names remain supported. The `featuredImage2.twig` and `gallery2.twig` templates now extend their corresponding shared `featuredImage.twig` and `gallery.twig` implementations. Source inspected in website `fcfbf500678f6c156155234846eac75e3c1bb232`; this consolidates identical presentation without changing the content model. Production verification is recorded with the viewer. All use the [shared viewer](galleries.md#unified-photo-viewer).
 
@@ -128,6 +132,8 @@ Raw HTML blocks remain a known content risk. The current content QA script repor
 - [Open Questions](../audit/open-questions.md) tracks the unresolved v1/v2 support decision.
 
 ## Story Table Rendering
+
+Current local adoption, 2026-10-21, committed in runtime `4f5f7fb`: shared `_matrix/text.twig` now owns the [Editorial table style](tables.md#editorial) for ordinary articles and recipe Overview. Its explicit 16/24 px body scale, 10 px cell padding, heading hierarchy and 20 px heading/table gap supersede the earlier table metrics recorded below. The `storyTables`/`scrollableStoryTable` enhancement and authored table/caption structure remain intact. Recipe's specialized Measurement, Reference and Nutrition renderers retain their styles. Local runtime QA and native article/recipe comparisons pass; no production deployment is established by these checks.
 
 Scoped implementation, 2026-10-04: runtime `1698f62` and frontend `6045175` add contained horizontal scrolling to shared Text-block tables. Twig owns the wrapper, fades, hint, inline Tailwind classes, and Alpine bindings; JavaScript clones the template around stored rich text and manages overflow state. Overflowing tables display edge fades and “Scroll to see more →”; captions remain outside the scroller. Keyboard focus and region descriptions apply only while overflowing.
 
