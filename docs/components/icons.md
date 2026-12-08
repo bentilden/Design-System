@@ -11,9 +11,9 @@ source:
   - bentilden.com/templates/_components/recipe-info.twig
   - bentilden.com/templates/_icons/lucide/LICENSE
   - bentilden.com/templates/dev-test/icons.twig
-  - bentilden.com-css/scripts/build-icons.mjs
-  - bentilden.com-css/scripts/qa-icons-browser.mjs
-  - bentilden.com-css/package.json
+  - bentilden.com/frontend/scripts/build-icons.mjs
+  - bentilden.com/frontend/scripts/qa-icons-browser.mjs
+  - bentilden.com/package.json
 dependencies:
   - Lucide static SVG assets
 owner: Documentation owner

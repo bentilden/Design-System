@@ -22,10 +22,10 @@ source:
   - bentilden.com/modules/places/LocationResolver.php
   - bentilden.com/modules/places/EmbeddedGps.php
   - bentilden.com/modules/places/GpsExif.php
-  - bentilden.com-css/src/places.js
-  - bentilden.com-css/src/places-geometry.js
-  - bentilden.com-css/src/places-map-style.js
-  - bentilden.com-css/src/mosaic-layout.js
+  - bentilden.com/frontend/src/places.js
+  - bentilden.com/frontend/src/places-geometry.js
+  - bentilden.com/frontend/src/places-map-style.js
+  - bentilden.com/frontend/src/mosaic-layout.js
 dependencies:
   - Alpine.js
   - Alpine focus plugin

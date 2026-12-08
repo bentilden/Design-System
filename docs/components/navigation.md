@@ -17,9 +17,9 @@ source:
   - bentilden.com/templates/_places/view-navigation.twig
   - bentilden.com/templates/_components/segmented-control.twig
   - bentilden.com/templates/_components/scroll-separation.twig
-  - bentilden.com-css/src/scroll-separation.js
+  - bentilden.com/frontend/src/scroll-separation.js
   - bentilden.com/templates/category.twig
-  - bentilden.com-css/src/places.js
+  - bentilden.com/frontend/src/places.js
 dependencies:
   - Alpine.js
 accessibility:

@@ -7,7 +7,7 @@ audience:
   - design
   - development
 source:
-  - bentilden.com-css/src/components/button.css
+  - bentilden.com/frontend/src/components/button.css
   - bentilden.com/templates/_matrix/callToAction.twig
 classes:
   - bt-button

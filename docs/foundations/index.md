@@ -7,9 +7,9 @@ audience:
   - design
   - development
 source:
-  - bentilden.com-css/src/bentilden.css
-  - bentilden.com-css/src/elements/type.css
-  - bentilden.com-css/src/elements/grid.css
+  - bentilden.com/frontend/src/bentilden.css
+  - bentilden.com/frontend/src/elements/type.css
+  - bentilden.com/frontend/src/elements/grid.css
 owner: Documentation owner
 created: 2026-06-06
 last_reviewed: 2026-06-06

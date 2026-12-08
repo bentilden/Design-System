@@ -7,7 +7,7 @@ audience:
   - design
   - development
 source:
-  - bentilden.com-css/src/elements/grid.css
+  - bentilden.com/frontend/src/elements/grid.css
   - bentilden.com/templates/_layout.twig
   - bentilden.com/templates/_components/global-header.twig
   - bentilden.com/templates/_places/view-navigation.twig

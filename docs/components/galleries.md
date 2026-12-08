@@ -18,9 +18,9 @@ source:
   - bentilden.com/modules/photoarchive/MetadataSources.php
   - bentilden.com/modules/places/PhotoInfo.php
   - bentilden.com/modules/places/EmbeddedGps.php
-  - bentilden.com-css/src/photo-viewer.js
-  - bentilden.com-css/src/bentilden.js
-  - bentilden.com-css/src/bentilden.css
+  - bentilden.com/frontend/src/photo-viewer.js
+  - bentilden.com/frontend/src/bentilden.js
+  - bentilden.com/frontend/src/bentilden.css
 classes:
   - bt-control-gallery2
   - bt-control-image

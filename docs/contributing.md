@@ -18,7 +18,7 @@ This design system should stay close to the live website.
 
 ## Update Workflow
 
-1. Make or inspect the website change in `bentilden.com` or `bentilden.com-css`.
+1. Make or inspect the website change in `bentilden.com` (including `frontend/src` and `frontend/scripts`).
 2. Find the affected foundations, components, patterns, content models, and operations pages using source paths and existing links.
 3. Update the matching Markdown page and any related claims elsewhere. If an answer or investigation establishes a reusable rule, save it on the relevant page with its evidence.
 4. Add source references and record the repository commit, inspected files, environment, and any uncommitted changes for claims you checked. Keep implemented behavior, rendered observations, and future proposals distinct.

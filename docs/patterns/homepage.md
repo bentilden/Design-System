@@ -13,8 +13,8 @@ source:
   - bentilden.com/modules/homepage/Schema.php
   - bentilden.com/modules/homepage/Rules.php
   - bentilden.com/modules/homepage/HomepageVariable.php
-  - bentilden.com-css/src/bentilden.css
-  - bentilden.com-css/scripts/qa-homepage-preview-browser.mjs
+  - bentilden.com/frontend/src/bentilden.css
+  - bentilden.com/frontend/scripts/qa-homepage-preview-browser.mjs
 owner: Documentation owner
 created: 2026-09-29
 last_reviewed: 2026-09-29
