@@ -12,7 +12,7 @@ source:
   - bentilden.com/templates/_components/story-table.twig
   - bentilden.com/templates/_components/recipe-info.twig
   - bentilden.com/templates/_matrix/text.twig
-  - bentilden.com/frontend/src/story-tables.js
+  - bentilden.com/frontend/src/js/shared/story-tables.js
 owner: Documentation owner
 created: 2026-10-21
 last_reviewed: 2026-10-21

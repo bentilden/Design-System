@@ -13,7 +13,7 @@ source:
   - bentilden.com/templates/_matrix/featuredImage.twig
   - bentilden.com/templates/_matrix/featuredImageMedia.twig
   - bentilden.com/templates/_components/photo-viewer.twig
-  - bentilden.com/frontend/src/photo-viewer.js
+  - bentilden.com/frontend/src/js/viewer/photo-viewer.js
   - bentilden.com/config/project/imageTransforms/galleryThumbnails--711bbe2c-38f9-48b8-be8a-d5a6d5f762a2.yaml
   - bentilden.com/config/project/imageTransforms/largeImage--d5f7dfc1-b45f-4111-8871-6e4160757b4e.yaml
 dependencies:

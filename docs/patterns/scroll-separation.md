@@ -10,8 +10,8 @@ source:
   - bentilden.com/templates/_components/scroll-separation.twig
   - bentilden.com/templates/_components/segmented-control.twig
   - bentilden.com/templates/_entry-content/recipe/page.twig
-  - bentilden.com/frontend/src/scroll-separation.js
-  - bentilden.com/frontend/src/recipe.js
+  - bentilden.com/frontend/src/js/shared/scroll-separation.js
+  - bentilden.com/frontend/src/js/food/recipe.js
   - bentilden.com/frontend/scripts/qa-recipes-browser.mjs
 dependencies:
   - Alpine.js

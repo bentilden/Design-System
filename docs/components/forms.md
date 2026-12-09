@@ -9,7 +9,7 @@ audience:
   - content
 source:
   - bentilden.com/templates/contact.twig
-  - bentilden.com/frontend/src/bentilden.css
+  - bentilden.com/frontend/src/css/bentilden.css
 classes:
   - rounded-lg
   - border-neutral-500

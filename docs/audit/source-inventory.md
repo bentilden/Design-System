@@ -19,6 +19,8 @@ review_status: active
 
 # Source Inventory
 
+Source-path update, 2026-12-08: the local application now groups styles under `frontend/src/css`, browser modules by feature under `frontend/src/js`, and retained study code under `frontend/experiments`. References in this checkout reflect that local reorganization; it has not been pushed or deployed. Public asset URLs and CSS/font bytes remain unchanged. See the application's `frontend/README.md` for the source/build map.
+
 The source audit found a small Tailwind source layer sitting above a larger Twig, Craft content-model, and asset-authoring surface.
 
 Source-location update, December 8, 2026: application commit `0000a0f` contains frontend source and build/QA alongside Craft. Current source references use `bentilden.com/frontend/`; the former frontend repository preserves historical commits and prototypes. This changes source location/build ownership, with identical public assets; dated implementation evidence below retains its original repository references. Page-wide review dates remain unchanged.
@@ -27,11 +29,11 @@ Source-location update, December 8, 2026: application commit `0000a0f` contains 
 
 | File | Role |
 | --- | --- |
-| `bentilden.com/frontend/src/bentilden.css` | Imports Tailwind 4, declares source paths, loads plugins, defines theme tokens, applies base compatibility rules, and imports local CSS. |
-| `bentilden.com/frontend/src/elements/type.css` | Defines Helvetica Now webfonts. The 2026-09-28 contrast update moves drop-cap styling into inline rich-text wrapper utilities. |
-| `bentilden.com/frontend/src/elements/grid.css` | Defines `bt-page-container` and `bt-grid`. |
-| `bentilden.com/frontend/src/components/button.css` | Defines `bt-button`. |
-| `bentilden.com/frontend/src/components/site.css` | Defines article, image, callout, nav, recipe, info bar, and supporting site component styles. Pagination styling moves into inline template utilities in the 2026-09-28 refinement. |
+| `bentilden.com/frontend/src/css/bentilden.css` | Imports Tailwind 4, declares source paths, loads plugins, defines theme tokens, applies base compatibility rules, and imports local CSS. |
+| `bentilden.com/frontend/src/css/elements/type.css` | Defines Helvetica Now webfonts. The 2026-09-28 contrast update moves drop-cap styling into inline rich-text wrapper utilities. |
+| `bentilden.com/frontend/src/css/elements/grid.css` | Defines `bt-page-container` and `bt-grid`. |
+| `bentilden.com/frontend/src/css/components/button.css` | Defines `bt-button`. |
+| `bentilden.com/frontend/src/css/components/site.css` | Defines article, image, callout, nav, recipe, info bar, and supporting site component styles. Pagination styling moves into inline template utilities in the 2026-09-28 refinement. |
 
 Scoped contrast inventory, 2026-09-28: uncommitted frontend changes above `f3f709f` remove `components/article-icon.css` and its import, plus unused date/detail/drop-cap definitions from `site.css` and `type.css`. Website SVG, date, and details templates use inline utilities. The stored `bt-dropcap` rich-text class remains a content hook targeted by inline descendant utilities on `_matrix/text.twig`. This is a source observation; see [Typography](../foundations/typography.md) and [Article Content](../components/article-content.md) for rendered verification status.
 

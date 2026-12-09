@@ -8,8 +8,8 @@ audience:
   - development
   - content
 source:
-  - bentilden.com/frontend/src/bentilden.css
-  - bentilden.com/frontend/src/elements/type.css
+  - bentilden.com/frontend/src/css/bentilden.css
+  - bentilden.com/frontend/src/css/elements/type.css
   - bentilden.com/frontend/src/fonts/inter/inter.css
   - bentilden.com/templates/_layout.twig
   - bentilden.com/templates/_components/entry-header.twig

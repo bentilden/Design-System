@@ -37,12 +37,12 @@ The first pass is based on these source files:
 
 | Area | Source |
 | --- | --- |
-| Tailwind theme and source detection | `bentilden.com/frontend/src/bentilden.css` |
-| Typefaces | `bentilden.com/frontend/src/elements/type.css` |
+| Tailwind theme and source detection | `bentilden.com/frontend/src/css/bentilden.css` |
+| Typefaces | `bentilden.com/frontend/src/css/elements/type.css` |
 | Authored drop cap | `bentilden.com/templates/_matrix/text.twig` |
-| Grid utilities | `bentilden.com/frontend/src/elements/grid.css` |
-| Button utility | `bentilden.com/frontend/src/components/button.css` |
-| Site and recipe component CSS | `bentilden.com/frontend/src/components/site.css` |
+| Grid utilities | `bentilden.com/frontend/src/css/elements/grid.css` |
+| Button utility | `bentilden.com/frontend/src/css/components/button.css` |
+| Site and recipe component CSS | `bentilden.com/frontend/src/css/components/site.css` |
 | Global layout | `bentilden.com/templates/_layout.twig` |
 | Article layout | `bentilden.com/templates/_entry-content/default.twig` |
 | Matrix content blocks | `bentilden.com/templates/_matrix/*.twig` |

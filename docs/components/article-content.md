@@ -17,7 +17,7 @@ source:
   - bentilden.com/templates/_components/entry-preview-image.twig
   - bentilden.com/templates/_matrix/text.twig
   - bentilden.com/templates/_components/content.twig
-  - bentilden.com/frontend/src/work-content-flow.js
+  - bentilden.com/frontend/src/js/work/work-content-flow.js
   - bentilden.com/templates/_components/text-content.twig
   - bentilden.com/templates/_partials/entry/captionedImage.twig
   - bentilden.com/modules/content/Images.php
@@ -26,11 +26,11 @@ source:
   - bentilden.com/templates/_components/callout.twig
   - bentilden.com/templates/_components/resource.twig
   - bentilden.com/templates/_components/content-map.twig
-  - bentilden.com/frontend/src/content-map.js
+  - bentilden.com/frontend/src/js/maps/content-map.js
   - bentilden.com/templates/svg/photography.twig
   - bentilden.com/templates/svg/cooking.twig
   - bentilden.com/templates/_matrix/featuredImageMedia.twig
-  - bentilden.com/frontend/src/components/site.css
+  - bentilden.com/frontend/src/css/components/site.css
 classes:
   - bt-article
   - bt-title

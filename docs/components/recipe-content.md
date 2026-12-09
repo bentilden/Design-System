@@ -27,8 +27,8 @@ source:
   - bentilden.com/modules/recipes/RecipeVariable.php
   - bentilden.com/modules/recipes/IngredientReference.php
   - bentilden.com/modules/recipes/Schema.php
-  - bentilden.com/frontend/src/recipe.js
-  - bentilden.com/frontend/src/scroll-separation.js
+  - bentilden.com/frontend/src/js/food/recipe.js
+  - bentilden.com/frontend/src/js/shared/scroll-separation.js
   - bentilden.com/frontend/scripts/qa-recipes-browser.mjs
 dependencies:
   - Alpine.js
