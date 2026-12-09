@@ -47,7 +47,7 @@ The first pass is based on these source files:
 | Article layout | `bentilden.com/templates/_entry-content/default.twig` |
 | Matrix content blocks | `bentilden.com/templates/_matrix/*.twig` |
 | Asset and authoring standards | `bentilden.com/docs/assets.md`, `bentilden.com/docs/craft-authoring-standards.md` |
-| Content QA | `bentilden.com/scripts/content-qa.php` |
+| Content QA | `bentilden.com/scripts/qa/content-qa.php` |
 
 ## Operating Principles
 

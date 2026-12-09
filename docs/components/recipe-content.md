@@ -29,7 +29,7 @@ source:
   - bentilden.com/modules/recipes/Schema.php
   - bentilden.com/frontend/src/js/food/recipe.js
   - bentilden.com/frontend/src/js/shared/scroll-separation.js
-  - bentilden.com/frontend/scripts/qa-recipes-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-recipes-browser.mjs
 dependencies:
   - Alpine.js
   - Craft CKEditor
@@ -255,7 +255,7 @@ Verification at runtime `38782f8` and frontend `de9e961`: 43 exact parser checks
 
 The root entry URL now renders the interface. Existing `/cooking/<slug>/recipe` and `/cooking/<slug>/story` destinations render it with Ingredients and Overview selected respectively; a missing Overview still returns 404 on the old story route. Recipe SEO setup points these views at the root entry URL. Native draft-aware elements are used directly in Twig.
 
-Evidence: local runtime `174f9f9` and frontend `0e18382`, 2026-10-20; the source files listed above and native Craft layouts were inspected. `scripts/recipe-qa.php` checks ownership, quantity validation, draft-aware identity resolution, picker constraints and schema state. `npm run qa:recipes` checks the three local examples at 320/375/768/1440 px, section availability, ordinary keyboard links, browser history, no-JavaScript navigation, print, inline image ordering and legacy routes. These checks do not establish Safari, screen-reader or physical-printer behavior.
+Evidence: local runtime `174f9f9` and frontend `0e18382`, 2026-10-20; the source files listed above and native Craft layouts were inspected. `scripts/qa/recipe-qa.php` checks ownership, quantity validation, draft-aware identity resolution, picker constraints and schema state. `npm run qa:recipes` checks the three local examples at 320/375/768/1440 px, section availability, ordinary keyboard links, browser history, no-JavaScript navigation, print, inline image ordering and legacy routes. These checks do not establish Safari, screen-reader or physical-printer behavior.
 
 ## Related Pages
 

@@ -11,9 +11,9 @@ source:
   - bentilden.com/templates/_entry-content/default.twig
   - bentilden.com/templates/_components/entry-header.twig
   - bentilden.com/templates/_components/posted-date.twig
-  - bentilden.com/scripts/post-header-layout-qa.php
+  - bentilden.com/scripts/qa/post-header-layout-qa.php
   - bentilden.com/templates/dev-test/topic-layouts.twig
-  - bentilden.com/frontend/scripts/qa-topic-layouts-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-topic-layouts-browser.mjs
   - bentilden.com/templates/_components/entry-preview-image.twig
   - bentilden.com/templates/_matrix/text.twig
   - bentilden.com/templates/_components/content.twig
@@ -201,7 +201,7 @@ Owner-approved index/spacing refinement, 2026-11-23, runtime `2842975` (deployed
 
 `/dev-test/topic-layouts` is available in development and staging with noindex/no-store directives; other environments return 404. It pairs the current shared topic identity and title/date components with eight synthetic compositions: centered story, wide image, portrait image, galleries on the left/right/center, inline gallery, and recipe introduction.
 
-A normal GET form chooses a native CMS topic and standard/long sample title. Each topic's `identityIcon` and title come from its category, so CP selections appear in the fixture. Jump links lead to full-width examples. Prose uses the shared Story Text renderer; media is local inline vector illustration. The layout compositions are representative visual previews, with actual native entry-setting behavior covered separately by `scripts/post-header-layout-qa.php`. Viewing the fixture saves no content.
+A normal GET form chooses a native CMS topic and standard/long sample title. Each topic's `identityIcon` and title come from its category, so CP selections appear in the fixture. Jump links lead to full-width examples. Prose uses the shared Story Text renderer; media is local inline vector illustration. The layout compositions are representative visual previews, with actual native entry-setting behavior covered separately by `scripts/qa/post-header-layout-qa.php`. Viewing the fixture saves no content.
 
 Local verification, 2026-10-18: all eight compositions passed at 320/390/768/1440 px, including topic/title controls, centered identities, gallery-side placement, one title/date per sample, and no overflow/runtime errors. JavaScript-free form submission and invalid-choice fallback passed. The request guard passed 56 environment/path cases. Mobile and desktop right-gallery examples were visually reviewed. Sources are local uncommitted runtime/frontend changes; no deployment claimed.
 

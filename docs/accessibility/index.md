@@ -14,7 +14,7 @@ source:
   - bentilden.com/templates/contact.twig
   - bentilden.com/templates/_entry-content/recipe/recipe.twig
   - bentilden.com/docs/assets.md
-  - bentilden.com/scripts/content-qa.php
+  - bentilden.com/scripts/qa/content-qa.php
 owner: Documentation owner
 created: 2026-06-06
 last_reviewed: 2026-06-08

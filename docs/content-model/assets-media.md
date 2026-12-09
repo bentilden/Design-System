@@ -20,7 +20,7 @@ source:
   - bentilden.com/templates/_matrix/featuredImageMedia.twig
   - bentilden.com/templates/_matrix/imageGallery.twig
   - bentilden.com/templates/image.twig
-  - bentilden.com/scripts/content-qa.php
+  - bentilden.com/scripts/qa/content-qa.php
   - bentilden.com/modules/places/LocationResolver.php
   - bentilden.com/modules/places/Payload.php
   - bentilden.com/modules/places/EmbeddedGps.php

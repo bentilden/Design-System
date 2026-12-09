@@ -8,7 +8,7 @@ audience:
   - content
   - governance
 source:
-  - bentilden.com/scripts/content-qa.php
+  - bentilden.com/scripts/qa/content-qa.php
   - bentilden.com/docs/craft-authoring-standards.md
   - bentilden.com/docs/assets.md
 owner: Documentation owner
@@ -26,7 +26,7 @@ Content QA is the bridge between the design system and the Craft control panel. 
 Run the QA script from the website repo:
 
 ```bash
-ddev exec php scripts/content-qa.php
+ddev exec php scripts/qa/content-qa.php
 ```
 
 ## Current Checks

@@ -14,7 +14,7 @@ source:
   - bentilden.com/modules/homepage/Rules.php
   - bentilden.com/modules/homepage/HomepageVariable.php
   - bentilden.com/frontend/src/css/bentilden.css
-  - bentilden.com/frontend/scripts/qa-homepage-preview-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-homepage-preview-browser.mjs
 owner: Documentation owner
 created: 2026-09-29
 last_reviewed: 2026-09-29

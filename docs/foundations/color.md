@@ -17,7 +17,7 @@ source:
   - bentilden.com/templates/_components/global-header-nav-mobile.twig
   - bentilden.com/frontend/src/css/bentilden.css
   - bentilden.com/frontend/src/js/maps/places-map-style.js
-  - bentilden.com/frontend/scripts/qa-palette-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-palette-browser.mjs
 tokens:
   - neutral
 environments:

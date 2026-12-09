@@ -12,7 +12,7 @@ source:
   - bentilden.com/templates/_icons/lucide/LICENSE
   - bentilden.com/templates/dev-test/icons.twig
   - bentilden.com/frontend/scripts/build-icons.mjs
-  - bentilden.com/frontend/scripts/qa-icons-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-icons-browser.mjs
   - bentilden.com/package.json
 dependencies:
   - Lucide static SVG assets
@@ -90,6 +90,6 @@ The complementary `/dev-test/topic-layouts` fixture pairs the same CMS-selected 
 
 Local checks cover the full 2,159-identifier generation contract, 56 environment/path guard cases, comparison rendering and interactions at 320/390/1440 px, and the native map attribution disclosure. Existing navigation, viewer, Places, homepage, and isolated homepage-renderer regressions cover the touched public contexts. These are local Chromium and synthetic/unsaved fixture results; they do not establish production, Safari, physical-device, or screen-reader behavior.
 
-Scoped verification, 2026-10-18: native Craft save/reopen checks temporarily selected `telescope` in a rolled-back database transaction, verified inheritance through a navigation node and a related post, and rendered it without a rebuild. Native CP field rendering and catalog enumeration passed. Responsive post/header checks at 320/390/768/1440 px passed on four photo, gallery, and recipe routes with zero unused-catalog requests. This is not an authenticated CP browser interaction or production deployment test. Sources: `modules/identityicons/`, `scripts/identity-icons-qa.php`, `scripts/identity-icons-cp-qa.php`, and frontend `scripts/qa-identity-icons-browser.mjs`, the local changes now committed at the revisions listed above.
+Scoped verification, 2026-10-18: native Craft save/reopen checks temporarily selected `telescope` in a rolled-back database transaction, verified inheritance through a navigation node and a related post, and rendered it without a rebuild. Native CP field rendering and catalog enumeration passed. Responsive post/header checks at 320/390/768/1440 px passed on four photo, gallery, and recipe routes with zero unused-catalog requests. This is not an authenticated CP browser interaction or production deployment test. Sources: `modules/identityicons/`, `scripts/qa/identity-icons-qa.php`, `scripts/qa/identity-icons-cp-qa.php`, and frontend `scripts/qa-identity-icons-browser.mjs`, the local changes now committed at the revisions listed above.
 
 Scoped local update, 2026-10-20: the [unified recipe interface](recipe-content.md) replaces nutrition's modal trigger with a text segment. `heart-pulse`, the old Close icon and story-to-recipe pot remain historical fixture/comparison evidence; the current Recipe facts box at the end of the introduction retains servings and time icons, with the Print icon in a standalone action below the box. The earlier Heart Pulse choice is retained for future applicable nutrition actions.
