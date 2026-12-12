@@ -15,6 +15,7 @@ source:
   - bentilden.com/modules/homepage/HomepageVariable.php
   - bentilden.com/frontend/src/css/bentilden.css
   - bentilden.com/frontend/scripts/qa/qa-homepage-browser.mjs
+  - bentilden.com/frontend/scripts/qa/homepage-geometry.mjs
 owner: Documentation owner
 created: 2026-09-29
 last_reviewed: 2026-09-29
@@ -25,6 +26,8 @@ accessibility:
 ---
 
 # Homepage
+
+On 2026-12-12, local checks of `_home/cooking-editorial.twig` and `homepage-geometry.mjs` verified the supporting-story spacing from 640 px. This change is in local development commit `aad00f7`. The dated release notes below describe earlier deployments.
 
 Development source-reference update, 2026-12-11: the shared public/Preview browser helper is now `frontend/scripts/qa/qa-homepage-browser.mjs`, inspected in the uncommitted development checkout above application `60c1003`. The metadata pointer follows that rename; the dated production observations below have not been reverified by this documentation correction.
 
@@ -78,7 +81,7 @@ Recently Added selects 1–12 published posts, newest first, with optional area 
 | Photography strip | One to three imaged features use that many equal columns. Caption copy remains below media; a single image is capped at 28 rem. |
 | Photography fallback | Mosaic selections outside its count/copy rules, Strip counts outside 1–3, or missing images use a natural grid retaining every feature. Rich natural-grid copy gets one column below `sm`; short titles can use two. |
 | Work | The paired layout uses a large lead and compact image/text rows for later imaged projects, with a 1:2 image/text split on desktop. Artwork keeps its full proportions. |
-| Cooking | Choose a lead feature with resource links or equal cards. Missing images leave text content without placeholder media. |
+| Cooking | Choose a lead with links, equal cards or the editorial lead and Cheat Sheets arrangement. In the editorial layout, supporting stories use two equal columns from 640 px. On development, each divider between rows has 20 px above and below it from that same width, with no trailing row gap. Missing images leave text without placeholder media. |
 | Recently Added | Native date/type/title rows with one column below 1536 px, two equal columns above, a 40 px gutter, and newest-first order across rows. A single result stays full width. The archive link remains in the shared section header, below its heading under 480 px and alongside when space permits above that. |
 
 Mobile follows the authored section order. Pairing never moves sections past intervening content. Longer Mosaic copy switches to natural height instead of truncating text; Strip retains its columns with caption copy below its images.
