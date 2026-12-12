@@ -14,7 +14,7 @@ source:
   - bentilden.com/modules/homepage/Rules.php
   - bentilden.com/modules/homepage/HomepageVariable.php
   - bentilden.com/frontend/src/css/bentilden.css
-  - bentilden.com/frontend/scripts/qa/qa-homepage-preview-browser.mjs
+  - bentilden.com/frontend/scripts/qa/qa-homepage-browser.mjs
 owner: Documentation owner
 created: 2026-09-29
 last_reviewed: 2026-09-29
@@ -25,6 +25,8 @@ accessibility:
 ---
 
 # Homepage
+
+Development source-reference update, 2026-12-11: the shared public/Preview browser helper is now `frontend/scripts/qa/qa-homepage-browser.mjs`, inspected in the uncommitted development checkout above application `60c1003`. The metadata pointer follows that rename; the dated production observations below have not been reverified by this documentation correction.
 
 The homepage at `/` introduces the site's interests through selected Photography, Work, and Cooking features, followed by a compact recent-post list. The complete chronological stream lives at [`/archive`](stream-pages.md). The signature and navigation remain part of the shared [site chrome](../components/navigation.md).
 
