@@ -47,11 +47,11 @@ The following values were read from compiled CSS tokens and converted to sRGB in
 | Neutral 100 | `#f5f5f5` | Post gradient endpoint, quiet hover fill |
 | Neutral 200 | `#e5e5e5` | Page frame, topic circle, subtle separators/selected fills |
 | Neutral 300 | `#d4d4d4` | Structural boundaries and circle hover |
-| Neutral 400 | `#a1a1a1` | Owner-selected light topic label and dark-footer copyright |
+| Neutral 400 | `#a1a1a1` | Owner-selected light topic label |
 | Neutral 500 | `#737373` | Topic-label hover, medium details/controls |
 | Neutral 600 | `#525252` | Secondary text, captions, dates |
 | Neutral 700 | `#404040` | Prose, stronger hover/focus treatment |
-| Neutral 900 | `#171717` | Dark footer, primary control fill |
+| Neutral 900 | `#171717` | Primary control fill |
 | Neutral 950 | `#0a0a0a` | Strongest text, outline icons, current navigation |
 
 ## Usage
@@ -64,7 +64,7 @@ The following values were read from compiled CSS tokens and converted to sRGB in
 | Post dates | Owner-edited normal body text in Neutral 600; image details retain their own metadata typography |
 | Prose | `prose-neutral` on the shared Story Text renderer, plus existing explicit Neutral utilities |
 | Navigation | Neutral 600 links with stronger Neutral 950 current/hover states and existing underline/dot treatments |
-| Footer | Neutral 900 surface; existing white primary links and Neutral 400 copyright |
+| Footer | [Shared footer](../components/navigation.md#footer) (December 13, 2026) uses the section or active homepage pane palette, with Graphite on standalone pages. Background and type change together in both themes. The photo wash uses the image’s lightness and hue with 65% of its chroma at 32% opacity. |
 | Forms | Neutral borders, text, focus, and placeholder defaults; fixture selects use shared Neutral Lucide chevrons |
 | Map | `readMapPalette()` reads `--color-neutral-*`; `themeMapStyle()` maps known provider color literals while preserving filters, geometry, expressions, alpha, and zoom behavior |
 

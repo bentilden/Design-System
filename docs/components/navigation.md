@@ -13,6 +13,9 @@ source:
   - bentilden.com/templates/_components/global-header-nav-primary.twig
   - bentilden.com/templates/_components/global-header-nav-mobile.twig
   - bentilden.com/templates/_components/global-footer.twig
+  - bentilden.com/templates/_components/footer-discovery.twig
+  - bentilden.com/modules/content/FooterDiscovery.php
+  - bentilden.com/frontend/src/js/shared/footer-discovery.js
   - bentilden.com/templates/_places/index.twig
   - bentilden.com/templates/_places/view-navigation.twig
   - bentilden.com/templates/_components/segmented-control.twig
@@ -146,13 +149,15 @@ In the local November 24 refinement, from `lg` the shared map/gallery toolbar st
 
 ## Footer
 
-The footer uses a Neutral 900 band, white signature asset, Neutral 200 navigation links, Neutral 400 copyright, and an RSS link. Stream-page pagination should meet the footer directly without an intervening pale band; see [Stream Pages](../patterns/stream-pages.md#pagination).
+Updated December 13, 2026. The header signature links home. The footer gives that space to a photograph from the archive. The uncropped image, title and publication date form one link to the post. The round **Shuffle posts** button beside the caption changes the selection in place. The image sits inside a translucent wash sampled from the photograph, with 11 px of space around it and 14 px on large screens.
 
-Production update, 2026-11-26, runtime `87b6ac9`: the shared RSS link includes the Lucide RSS icon and defaults to **Follow along via RSS**, with the underline confined to the label. `siteRssLabel` controls authored wording, and `/feed.rss` remains the destination. The homepage does not duplicate the link below Recently added. Production Site Settings was preserved, so its existing **RSS feed** wording remains until edited by the owner.
+Below 768 px the discovery row has 40 px above and below it. The two navigation groups sit underneath. From 768 px the row sits beside the navigation, with 48 px of vertical space around both. Keep the 44 px targets and visible keyboard focus clear of the mobile dock.
 
-Released responsive refinement, 2026-11-24: below 768 px the signature, stacked links and copyright/RSS share a left edge with 24 px side gutters. From 768–1023 px, links form two columns below the centered signature; from 1024 px, the current six destinations form one centered row. The link list retains its authored order. Outer vertical padding is 40 px on mobile and 48 px from tablet, with 24 px between signature, navigation and copyright. Mobile links and RSS retain 44 px targets and visible focus. The signature home link also has a visible focus outline. Copyright and RSS wrap when needed.
+**Explore** contains Places, Food and Work. **Index** contains the remaining Global Footer destinations. Each group preserves Craft’s order and labels. Underlining indicates the current page or parent section, with `aria-current` set to `page` or `location`. A rule separates these groups from copyright, RSS, Privacy and Appearance. The appearance control switches to an icon below 370 px and retains its accessible name.
 
-Source: runtime `a6d7953` (`_components/global-footer.twig` and generated Tailwind CSS) and frontend `b63b88b` (`scripts/qa-control-targets-browser.mjs`). Local Chromium checks passed footer alignment, responsive rows, nonoverlapping targets and native navigation at 320/390/768/1280 px; screenshots were inspected at 390/768/1280 px. Both are included in production release `20261125013319` (runtime `aa1a657`, frontend `b0ade25`). Final live checks passed at 320/390/768/1280 px: six mobile rows, three tablet rows in two columns, and one desktop row. The September removal of Mastodon remains in effect; RSS is retained.
+Site Settings controls copyright and the RSS label. Blank RSS labels use **Follow along via RSS**. The destination stays `/feed.rss`. With scripting disabled or no suitable image, the discovery link opens the archive. Recipe and cheat sheet printouts omit the footer.
+
+See [Color](../foundations/color.md) for section palettes. Application `a01a176` contains the templates, photo selection and browser checks in `frontend/scripts/qa/qa-control-targets-browser.mjs`.
 
 ## Implementation Rule
 
